@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<section aria-label="People" style="background:var(--surface,#fff);border:2px solid var(--line,#16241d)">
+  <header style="background:var(--chrome,#1c3327);color:#f4f1e6;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <h3 style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#f4f1e6">{{ p.title }}</h3>
+    <span style="border:2px solid {{ p.visBd }};background:{{ p.visBg }};color:{{ p.visFg }};padding:2px 8px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase">{{ p.visLabel }}</span>
+  </header>
+  <p style="margin:0;padding:12px 18px;font-size:13px;color:var(--muted-2,#414c45);border-bottom:1px solid var(--rule,#e6e0d2);text-wrap:pretty">{{ p.visDesc }}</p>
+  <ul role="list" style="list-style:none;margin:0;padding:0">
+    <sc-for list="{{ p.rows }}" as="r" hint-placeholder-count="3">
+      <li style="display:flex;align-items:center;gap:10px 12px;padding:12px 18px;border-bottom:1px solid var(--rule,#e6e0d2);flex-wrap:wrap">
+        <button type="button" sc-camel-on-click="{{ r.onOpen }}" style="flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;cursor:pointer;text-align:left">
+          <span aria-hidden="true" style="width:32px;height:32px;flex:none;border-radius:50%;background:{{ r.bg }};color:{{ r.fg }};display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600">{{ r.initials }}</span>
+          <span style="min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:15px;font-weight:600;color:var(--text,#16241d)">{{ r.name }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted,#5a655a)">{{ r.roleLabel }}</span>
+          </span>
+        </button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-left:auto">
+          <sc-for list="{{ r.actions }}" as="a" hint-placeholder-count="0">
+            <button type="button" sc-camel-on-click="{{ a.onClick }}" style="border:2px solid {{ a.bd }};background:var(--surface,#fff);color:{{ a.fg }};padding:5px 9px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer" style-hover="background:var(--hover,#f0ebde)">{{ a.label }}</button>
+          </sc-for>
+        </div>
+      </li>
+    </sc-for>
+  </ul>
+  <sc-if value="{{ p.canAdd }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px">
+      <label style="display:flex;flex-direction:column;gap:7px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text,#16241d)">{{ p.addLabel }}</span>
+        <input type="search" value="{{ p.find }}" sc-camel-on-input="{{ p.onFind }}" placeholder="Search riders by name" style="border:2px solid var(--line,#16241d);background:var(--surface,#fff);color:var(--text,#16241d);padding:10px 12px;font-size:15px">
+      </label>
+      <span style="font-size:13px;color:var(--muted,#5a655a)">{{ p.addHint }}</span>
+      <sc-if value="{{ hasSuggestions }}" hint-placeholder-val="{{ false }}">
+        <ul role="list" style="list-style:none;margin:0;padding:0;border:2px solid var(--line,#16241d)">
+          <sc-for list="{{ p.suggestions }}" as="x" hint-placeholder-count="3">
+            <li style="border-bottom:1px solid var(--rule,#e6e0d2)">
+              <button type="button" sc-camel-on-click="{{ x.onAdd }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:var(--surface,#fff);padding:10px 12px;font-size:15px;font-weight:600;color:var(--text,#16241d);text-align:left;cursor:pointer" style-hover="background:var(--hover,#f0ebde)"><span>{{ x.name }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52)">+ Add</span></button>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{ p.cantAddNote }}" hint-placeholder-val="{{ false }}">
+    <p style="margin:0;padding:12px 18px;font-size:13px;color:var(--muted,#5a655a)">{{ p.cantAddNote }}</p>
+  </sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:480},&quot;p&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title:string,visDesc:string,visLabel:string,visBg:string,visFg:string,visBd:string,rows:any[],canAdd:boolean,find:string,onFind:Function,suggestions:any[],addLabel:string,addHint:string,cantAddNote:string|false}&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props.p || {};
+    return { p, hasSuggestions: (p.suggestions || []).length > 0 };
+  }
+}
+</script>
+</body>
+</html>

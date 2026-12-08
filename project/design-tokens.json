@@ -1,0 +1,46 @@
+{
+  "$source": "SPEC.md §8 Visual system. Keep in sync; SPEC.md wins on conflict.",
+  "color": {
+    "ink": "#16241d",
+    "cream": "#f4f1e6",
+    "moss": "#2f7a52",
+    "sun": "#f0b429",
+    "sunHover": "#e3a51c",
+    "red": "#b4402a",
+    "muted": "#5a655a",
+    "muted2": "#414c45",
+    "rule": "#e6e0d2",
+    "chrome": "#1c3327",
+    "chromeText": "#b6ccbb",
+    "chromeBorder": "#557162",
+    "goingBg": "#cfe3d2",
+    "goingFg": "#14432c",
+    "privFg": { "light": "#4f3572", "dark": "#c6b1e3" },
+    "roygbiv": ["#b4402a", "#d9772b", "#f0b429", "#2f7a52", "#3a9cbf", "#3f4a9c", "#7d5ba6"],
+    "faceBg": ["#b4402a", "#d9772b", "#f0b429", "#3a9cbf", "#3f4a9c", "#7d5ba6"],
+    "inkTextOn": ["#f0b429", "#3a9cbf", "#d9772b"],
+    "meters": { "pace": "#b4402a", "terrain": "#2f7a52", "surface": "#3a9cbf" },
+    "surfaceDots": { "Road": "#3f4a9c", "Bike path": "#3a9cbf", "Gravel": "#d9772b", "Easy trail": "#2f7a52", "Rough trail": "#b4402a" }
+  },
+  "theme": {
+    "light": { "page": "#f5f1e8", "surface": "#ffffff", "text": "#16241d", "muted": "#5a655a", "muted2": "#414c45", "line": "#16241d", "rule": "#e6e0d2", "chrome": "#1c3327", "inkBg": "#16241d", "onInk": "#f4f1e6", "goingBg": "#cfe3d2", "goingFg": "#14432c" },
+    "dark": { "page": "#0f1411", "surface": "#171f1b", "text": "#ebe7da", "muted": "#a4aea5", "muted2": "#c3cac2", "line": "#5f6d64", "rule": "#29332e", "chrome": "#15241c", "inkBg": "#d9d3c3", "onInk": "#16241d", "mossText": "#6fc293", "redText": "#f08c72", "goingBg": "#1f3d2c", "goingFg": "#bfe3ca" },
+    "notThemed": "ROYGBIV accents, moss and sun buttons, text on accents, avatars, visibility badges"
+  },
+  "font": {
+    "headline": { "family": "Newsreader", "weight": 600, "use": "h1–h3, card and row titles" },
+    "ui": { "family": "Hanken Grotesk", "size": "15px", "lineHeight": 1.6, "use": "UI and body; choices 13px 600 sentence case" },
+    "mono": { "family": "IBM Plex Mono", "transform": "uppercase", "letterSpacing": { "stats": "0.08em", "other": "0.12em" }, "use": "data, labels, eyebrows, action buttons" }
+  },
+  "type": {
+    "h1Index": "32px, ends with a period",
+    "h1Detail": "28–40px fluid",
+    "h1Form": "28px, no period",
+    "cardDescription": "14px #414c45, 2 lines max",
+    "minSlider": "role=slider"
+  },
+  "border": { "control": "2px solid ink", "rule": "1px solid rule", "cardAccentBar": "6px", "rowStripe": "5px" },
+  "shadow": { "menu": "hard offset, ink" },
+  "size": { "cornerControl": "36px", "roundButton": "38px", "countPill": "20px", "segmented": "40px", "cardMapPreview": "200px", "detailMap": "300px", "listMap": "620px", "elevationSparkline": "44px" },
+  "layout": { "contentMax": "1180px", "settingsContentMax": "720px", "rideRouteColumns": "max 2 (two from 760px)", "crewColumns": "max 3", "listViewMinWidth": "900px" }
+}

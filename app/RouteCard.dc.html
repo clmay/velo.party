@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- Route card. Props: r (decorated route from Application.dc.html), and wide or normal (layout). -->
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
+<article style="position:relative;flex:1;height:100%;box-sizing:border-box;background:var(--surface,#fff);border:2px solid var(--line,#16241d);display:flex;flex-direction:column;" style-hover="box-shadow:5px 5px 0 rgba(22,36,29,0.16)">
+              <span style="height:8px;background:{{ r.color }}"></span>
+              <div style="flex:1;display:flex;flex-direction:column;gap:1px;background:var(--rule,#e6e0d2)">
+<div style="display:flex;flex-wrap:wrap;gap:1px">
+<div style="flex:2 1 300px;min-width:0;background:var(--surface,#fff);padding:18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:18px">
+                <div style="display:flex;align-items:stretch;gap:18px">
+                <dl aria-label="{{ riddenAria }}" style="flex:0 0 60px;margin:0;align-self:stretch;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;text-align:center;gap:3px;padding:4px 18px 4px 0;border-right:1px solid var(--rule,#e6e0d2)"><dt style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a);line-height:1.3">{{ riddenWord }}</dt><dd style="margin:0;font-family:'Newsreader',Georgia,serif;font-size:34px;font-weight:600;line-height:1;color:var(--text,#16241d)">{{ riddenNum }}</dd></dl>
+                <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px;padding-left:0">
+                  <sc-if value="{{ r.privLine }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--priv-fg,#4f3572)">{{ r.privLine }}</p></sc-if>
+                  <div style="display:flex;align-items:flex-start;gap:8px 10px;flex-wrap:wrap"><h3 style="flex:1 1 160px;min-width:0;font-size:21px;font-weight:600;line-height:1.2;margin:0;padding-top:4px"><button type="button" sc-camel-on-click="{{ r.onOpen }}" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer" data-card-open="1">{{ r.name }}</button></h3><div style="display:flex;gap:8px;flex:none"><sc-if value="{{ r.onRide }}" hint-placeholder-val="{{ false }}"><button type="button" sc-camel-on-click="{{ r.onRide }}" style="position:relative;z-index:1;flex:none;height:36px;box-sizing:border-box;border:2px solid #2f7a52;background:#2f7a52;color:#fff;padding:0 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer">{{ r.rideLabel }}</button></sc-if><button type="button" sc-camel-on-click="{{ r.onFav }}" aria-pressed="{{ r.favPressed }}" aria-label="{{ r.favLabel }}" title="{{ r.favLabel }}" style="position:relative;z-index:1;flex:none;width:36px;height:36px;box-sizing:border-box;border:2px solid {{ r.favBd }};background:{{ r.favBg }};color:{{ r.favFg }};padding:0;display:grid;place-items:center;font-size:19px;line-height:1;cursor:pointer" style-hover="border-color:var(--line,#16241d)">{{ r.star }}</button></div></div>
+                  <p style="font-size:13px;margin:0"><span style="color:var(--muted,#5a655a)">From {{ r.fromPlace }}, </span><span style="color:var(--moss-text,#2f7a52);font-weight:600">{{ r.awayLabel }}.</span></p>
+                  <sc-if value="{{ r.hasEnd }}" hint-placeholder-val="{{ false }}">
+                    <p style="font-size:13px;margin:0"><span style="color:var(--muted,#5a655a)">To {{ r.toPlace }}, </span><span style="color:var(--moss-text,#2f7a52);font-weight:600">{{ r.endAwayLabel }}.</span></p>
+                  </sc-if><sc-if value="{{ r.noEnd }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px;margin:0;color:var(--muted,#5a655a)">{{ r.returnLine }}</p></sc-if>
+                </div>
+                </div>
+</div>
+<div style="flex:1 1 250px;min-width:0;background:var(--surface,#fff);padding:18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:18px">
+                <div style="display:flex;align-items:center;padding:10px 0;border:1px solid var(--rule,#e6e0d2);background:var(--wash,#fbf9f3)">
+                  <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;white-space:nowrap;padding:0 8px">
+                    <dc-import name="StatBlock" value="{{ r.dist }} mi." label="Distance" size="20" hint-size="80px,48px"></dc-import>
+                  </div>
+                  <span style="flex:none;width:1px;align-self:stretch;background:var(--rule,#e6e0d2)"></span><div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;white-space:nowrap;padding:0 8px">
+                    <dc-import name="StatBlock" value="{{ r.climbFmt }} ft." label="Climb" size="20" hint-size="80px,48px"></dc-import>
+                  </div>
+                  
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="position:relative;overflow:hidden;background:#ece6d6"><x-import component-from-global-scope="VeloMap" items="{{ r.previewItems }}" path-all="{{ true }}" fit-path="{{ true }}" preview="{{ true }}" height="{{ 200 }}" hint-size="100%,200px"></x-import></div>
+<div style="display:flex;flex-wrap:wrap;gap:1px;flex:1">
+<div style="flex:1.2 1 220px;min-width:0;background:var(--surface,#fff);padding:18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:18px">
+                <div>
+                <svg sc-camel-view-box="0 0 240 56" sc-camel-preserve-aspect-ratio="none" style="width:100%;height:auto;aspect-ratio:5 / 1;display:block">
+                  <polygon points="{{ r.elevArea }}" fill="#d9e6d9" style="fill:var(--elev-fill,#d9e6d9)"></polygon>
+                  <polyline points="{{ r.elevLine }}" fill="none" stroke="#16241d" style="stroke:var(--text,#16241d)" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+                </svg>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:6px">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:var(--muted,#5a655a)">{{ r.startElev }} ft.</span>
+                  <sc-if value="{{ r.showPeak }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:var(--text,#16241d)">Max {{ r.peakElev }} ft.</span>
+                  </sc-if>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:var(--muted,#5a655a)">{{ r.endElev }} ft.</span>
+                </div>
+                </div>
+</div>
+<div style="flex:1 1 220px;min-width:0;background:var(--surface,#fff);padding:18px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:18px">
+                <div style="display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap">
+                    <sc-for list="{{ r.surfDots }}" as="s" hint-placeholder-count="2">
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a)">
+                        <span style="width:8px;height:8px;border-radius:50%;background:{{ s.dot }}"></span>{{ s.label }}
+                      </span>
+                    </sc-for>
+                </div>
+                <div style="display:grid;grid-template-columns:62px minmax(0,1fr) 130px;gap:9px 10px;align-items:center;">
+                  <sc-for list="{{ r.meters }}" as="m" hint-placeholder-count="3">
+                    <div style="display:grid;grid-template-columns:subgrid;grid-column:1 / -1;align-items:center">
+                      <span title="{{ m.help }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a);font-size:10px;cursor:help">{{ m.label }}</span>
+                      <div style="display:flex;gap:3px">
+                        <sc-for list="{{ m.dots }}" as="d" hint-placeholder-count="5">
+                          <span style="height:5px;flex:1;background:{{ d.bg }}"></span>
+                        </sc-for>
+                      </div>
+                      <span style="text-align:right;justify-self:end;font-size:13px;font-weight:600;color:var(--text,#16241d);white-space:nowrap">{{ m.word }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+</div>
+</div>
+<sc-if value="{{ r.blurb }}" hint-placeholder-val="{{ true }}"><div style="background:var(--surface,#fff);padding:14px 18px"><p title="{{ r.blurb }}" style="font-size:14px;line-height:1.45;color:var(--muted-2,#414c45);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ r.blurb }}</p></div></sc-if>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ normal }}" hint-placeholder-val="{{ true }}">
+<article style="position:relative;flex:1;height:100%;box-sizing:border-box;background:var(--surface,#fff);border:2px solid var(--line,#16241d);display:flex;flex-direction:column;" style-hover="box-shadow:5px 5px 0 rgba(22,36,29,0.16)">
+              <span style="height:8px;background:{{ r.color }}"></span>
+              <div style="padding:18px;display:flex;flex-direction:column;gap:18px;flex:1">
+                <div style="display:flex;align-items:stretch;gap:18px">
+                <dl aria-label="{{ riddenAria }}" style="flex:0 0 60px;margin:0;align-self:stretch;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;text-align:center;gap:3px;padding:4px 18px 4px 0;border-right:1px solid var(--rule,#e6e0d2)"><dt style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a);line-height:1.3">{{ riddenWord }}</dt><dd style="margin:0;font-family:'Newsreader',Georgia,serif;font-size:34px;font-weight:600;line-height:1;color:var(--text,#16241d)">{{ riddenNum }}</dd></dl>
+                <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px;padding-left:0">
+                  <sc-if value="{{ r.privLine }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--priv-fg,#4f3572)">{{ r.privLine }}</p></sc-if>
+                  <div style="display:flex;align-items:flex-start;gap:8px 10px;flex-wrap:wrap"><h3 style="flex:1 1 160px;min-width:0;font-size:21px;font-weight:600;line-height:1.2;margin:0;padding-top:4px"><button type="button" sc-camel-on-click="{{ r.onOpen }}" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer" data-card-open="1">{{ r.name }}</button></h3><div style="display:flex;gap:8px;flex:none"><sc-if value="{{ r.onRide }}" hint-placeholder-val="{{ false }}"><button type="button" sc-camel-on-click="{{ r.onRide }}" style="position:relative;z-index:1;flex:none;height:36px;box-sizing:border-box;border:2px solid #2f7a52;background:#2f7a52;color:#fff;padding:0 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;cursor:pointer">{{ r.rideLabel }}</button></sc-if><button type="button" sc-camel-on-click="{{ r.onFav }}" aria-pressed="{{ r.favPressed }}" aria-label="{{ r.favLabel }}" title="{{ r.favLabel }}" style="position:relative;z-index:1;flex:none;width:36px;height:36px;box-sizing:border-box;border:2px solid {{ r.favBd }};background:{{ r.favBg }};color:{{ r.favFg }};padding:0;display:grid;place-items:center;font-size:19px;line-height:1;cursor:pointer" style-hover="border-color:var(--line,#16241d)">{{ r.star }}</button></div></div>
+                  <p style="font-size:13px;margin:0"><span style="color:var(--muted,#5a655a)">From {{ r.fromPlace }}, </span><span style="color:var(--moss-text,#2f7a52);font-weight:600">{{ r.awayLabel }}.</span></p>
+                  <sc-if value="{{ r.hasEnd }}" hint-placeholder-val="{{ false }}">
+                    <p style="font-size:13px;margin:0"><span style="color:var(--muted,#5a655a)">To {{ r.toPlace }}, </span><span style="color:var(--moss-text,#2f7a52);font-weight:600">{{ r.endAwayLabel }}.</span></p>
+                  </sc-if><sc-if value="{{ r.noEnd }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px;margin:0;color:var(--muted,#5a655a)">{{ r.returnLine }}</p></sc-if>
+                </div>
+                </div>
+                <div style="display:flex;align-items:center;padding:10px 0;border:1px solid var(--rule,#e6e0d2);background:var(--wash,#fbf9f3)">
+                  <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;white-space:nowrap;padding:0 8px">
+                    <dc-import name="StatBlock" value="{{ r.dist }} mi." label="Distance" size="20" hint-size="80px,48px"></dc-import>
+                  </div>
+                  <span style="flex:none;width:1px;align-self:stretch;background:var(--rule,#e6e0d2)"></span><div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;white-space:nowrap;padding:0 8px">
+                    <dc-import name="StatBlock" value="{{ r.climbFmt }} ft." label="Climb" size="20" hint-size="80px,48px"></dc-import>
+                  </div>
+                  
+</div>
+                <div aria-hidden="true" style="position:relative;border:1px solid var(--rule,#e6e0d2);overflow:hidden;background:#ece6d6"><x-import component-from-global-scope="VeloMap" items="{{ r.previewItems }}" path-all="{{ true }}" fit-path="{{ true }}" preview="{{ true }}" height="{{ 200 }}" hint-size="100%,200px"></x-import></div>
+                <div>
+                <svg sc-camel-view-box="0 0 240 56" sc-camel-preserve-aspect-ratio="none" style="width:100%;height:auto;aspect-ratio:5 / 1;display:block">
+                  <polygon points="{{ r.elevArea }}" fill="#d9e6d9" style="fill:var(--elev-fill,#d9e6d9)"></polygon>
+                  <polyline points="{{ r.elevLine }}" fill="none" stroke="#16241d" style="stroke:var(--text,#16241d)" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+                </svg>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:6px">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:var(--muted,#5a655a)">{{ r.startElev }} ft.</span>
+                  <sc-if value="{{ r.showPeak }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:var(--text,#16241d)">Max {{ r.peakElev }} ft.</span>
+                  </sc-if>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:var(--muted,#5a655a)">{{ r.endElev }} ft.</span>
+                </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap">
+                    <sc-for list="{{ r.surfDots }}" as="s" hint-placeholder-count="2">
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a)">
+                        <span style="width:8px;height:8px;border-radius:50%;background:{{ s.dot }}"></span>{{ s.label }}
+                      </span>
+                    </sc-for>
+                </div>
+                <div style="display:grid;grid-template-columns:62px minmax(0,1fr) 130px;gap:9px 10px;align-items:center;">
+                  <sc-for list="{{ r.meters }}" as="m" hint-placeholder-count="3">
+                    <div style="display:grid;grid-template-columns:subgrid;grid-column:1 / -1;align-items:center">
+                      <span title="{{ m.help }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a);font-size:10px;cursor:help">{{ m.label }}</span>
+                      <div style="display:flex;gap:3px">
+                        <sc-for list="{{ m.dots }}" as="d" hint-placeholder-count="5">
+                          <span style="height:5px;flex:1;background:{{ d.bg }}"></span>
+                        </sc-for>
+                      </div>
+                      <span style="text-align:right;justify-self:end;font-size:13px;font-weight:600;color:var(--text,#16241d);white-space:nowrap">{{ m.word }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+<p title="{{ r.blurb }}" style="font-size:14px;line-height:1.45;color:var(--muted-2,#414c45);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ r.blurb }}</p>
+              </div>
+            </article>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:380},&quot;r&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;wide&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;normal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const n = Number(String((this.props.r || {}).ridden || 0).replace(/[^0-9]/g, "")) || 0;
+    return { riddenNum: n > 999 ? Math.round(n / 100) / 10 + "k" : String(n), riddenWord: n === 1 ? "Ride" : "Rides", riddenAria: n === 1 ? "Ridden once" : "Ridden " + n + " times" };
+  }
+}
+</script>
+</body>
+</html>

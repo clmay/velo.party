@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ride — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/ride.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+<div class="crumbs"><div class="wrap"><a href="rides.html">← All rides</a></div></div>
+
+<section class="rh">
+  <div class="wrap">
+    <a class="rh__rsvp btn btn--accent btn--sm" id="headerRsvp" href="#rsvpBtn">RSVP</a>
+    <div class="rh__flags" id="flags"></div>
+    <h1 class="rh__title" id="title"></h1>
+    <p class="rh__host" id="host"></p>
+    <div class="factbar" id="factbar"></div>
+  </div>
+</section>
+
+<section class="ride-body">
+  <div class="wrap-lg ride-grid">
+    <div class="ride-main">
+      <div class="block">
+        <h2><span class="tick"></span> The ride</h2>
+        <p class="ride-desc" id="desc"></p>
+      </div>
+
+      <div class="block">
+        <h2><span class="tick" style="background:var(--moss-500)"></span> Terrain &amp; surfaces</h2>
+        <div class="surf-list" id="surfaces" style="margin-bottom:20px"></div>
+        <div class="mapph">
+          <div class="strip"><span id="elevlabel">Route preview</span><span id="routelink"></span></div>
+          <div class="mapcanvas" id="mapcanvas"></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="tick" style="background:var(--amber-500)"></span> Similar rides</h2>
+        <div class="more-grid" id="more"></div>
+      </div>
+    </div>
+
+    <aside class="ride-side">
+      <div class="statpanel" style="margin-bottom:24px">
+        <h3>The vital stats</h3>
+        <div class="bigstat">
+          <div class="ns" id="distbig"></div>
+          <div class="ns" id="climbbig"></div>
+        </div>
+        <div id="meters"></div>
+      </div>
+
+      <div class="joincard">
+        <div class="inner">
+          <div class="pad">
+            <h3>Coming along?</h3>
+            <p>Let others know.</p>
+            <div class="rsvp" id="rsvp"></div>
+            <div class="meta" id="joinmeta"></div>
+            <button class="btn btn--accent btn--block" id="rsvpBtn" type="button">I'm coming</button>
+            <a class="btn btn--block" href="submit.html" style="margin-top:10px">Host one like this</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/ride.js"></script>
+</body>
+</html>

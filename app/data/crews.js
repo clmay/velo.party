@@ -1,0 +1,49 @@
+/* velo.party mock data — crews by city id.
+   Real clubs, shops, paths and events; every person named is fictional. Dates sit around the fixed "today" (2026-06-13).
+   Classic script: registers on window.VeloSeed so it works from file:// and inlines when bundled.
+   Assembled into window.VeloData by lib/api.js. */
+(window.VeloSeed = window.VeloSeed || {}).crews = {
+  "eugene": {
+    "willamette-loop": {name:"GEARs",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"Alton Baker Park",members:420,tags:["No-drop","Quiet roads"],blurb:"Greater Eugene Area Riders. Weekly club rides from Alton Baker Park on the GEARs route list, safety classes and bike advocacy.",color:null},
+    "coburg-tempo": {name:"Eugene Velo",area:"Whiteaker",members:160,tags:["Tempo","No-drop"],blurb:"Saturday road rides from Tacovore at 9:30 in 16–18, 18–20, 20–22 and 22–24+ mph groups, all no-drop.",color:null},
+    "mill-race": {name:"Shift Community Cycles",nonprofit:true,roleTitles:{owner:"Director",admin:"Volunteer lead",member:"Member"},area:"Downtown Eugene",members:95,tags:["Beginner-friendly","Borrow-a-bike"],blurb:"Community bike shop on W 6th. Loaner bikes, repair classes and all-comers rides.",color:null},
+    "butte-heads": {name:"Disciples of Dirt",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"Thurston",members:310,tags:["Technical","Trail work"],blurb:"Southern Willamette Valley mountain bike club. Trail stewards first: rides at Thurston Hills and the Ridgeline.",color:null},
+    "slow-sunday": {name:"B.E.S.T. (Better Eugene-Springfield Transportation)",nonprofit:true,roleTitles:{owner:"Coordinator",admin:"Ride host",member:"Member"},area:"Whiteaker",members:60,tags:["Beginner-friendly","Slow & weird"],blurb:"Fun, educational neighborhood rides from Better Eugene-Springfield Transportation. Planning nights at Hop Valley and Oakshire.",color:null},
+    "critical-mass": {name:"Critical Mass Eugene",area:"Downtown Eugene",members:130,tags:["No-drop","Night ride"],blurb:"Last Friday of every month, 6:30 P.M. at Kesey Square. About 90 minutes around town, then a dance party. Any bike.",color:null},
+    "klink": {name:"Klink Cycles",commercial:true,roleTitles:{owner:"Owner",admin:"Shop ride lead",member:"Rider"},area:"Downtown Eugene",members:64,tags:["No-drop","Coffee outside"],blurb:"Shop rides from the Klink Cycles storefront. Easy pace, a coffee stop, and a mechanic along for the ride.",color:null},
+    "pbwol": {name:"Paul's Bicycle Way of Life",commercial:true,roleTitles:{owner:"Owner",admin:"Shop ride lead",member:"Rider"},area:"Downtown Eugene",members:142,tags:["Tempo","No-drop"],blurb:"Paul's weekly road shop ride through the south hills, regrouping at the top of every climb.",color:null},
+    "arriving-by-bike": {name:"Arriving by Bike",commercial:true,roleTitles:{owner:"Owner",admin:"Shop ride lead",member:"Rider"},area:"South Eugene",members:77,tags:["Beginner-friendly","Borrow-a-bike"],blurb:"The transportation bike shop on Willamette St. Errand rides for commuter and cargo bikes; test-ride one if you like.",color:null},
+    "hutchs": {name:"Hutch's Bicycles",commercial:true,roleTitles:{owner:"Owner",admin:"Shop ride lead",member:"Rider"},area:"Downtown Eugene",members:88,tags:["Quiet roads","No-drop"],blurb:"Eugene's shop since 1927, on Charnelton St. A Sunday road ride for every pace.",color:null},
+    "mokwheel": {name:"Mokwheel",commercial:true,roleTitles:{owner:"Owner",admin:"Shop ride lead",member:"Rider"},area:"Downtown Eugene",members:54,tags:["E-bikes welcome","No-drop"],blurb:"Saturday night group rides on the Eugene and Springfield riverfront paths. E-bikes welcome; so is everyone else.",color:null},
+    "lifecycle": {name:"Life Cycle Bike Shop",commercial:true,roleTitles:{owner:"Owner",admin:"Shop ride lead",member:"Rider"},area:"Downtown Eugene",members:41,tags:["Technical","Rentals"],blurb:"Full-service shop with mountain bike rentals. Wednesday evening laps at Thurston Hills.",color:null},
+    "uo-cycling": {name:"UO Cycling Club",area:"University",members:70,tags:["Tempo","Beginner-friendly"],blurb:"University of Oregon's road, gravel and mountain club. Training rides from the EMU; students first, everyone welcome.",color:null},
+    "goats": {name:"GOATS",nonprofit:true,roleTitles:{owner:"President",admin:"Crew leader",member:"Member"},area:"Oakridge",members:120,tags:["Trail work","Technical"],blurb:"Greater Oakridge Area Trail Stewards. Trail work days on the Oakridge singletrack, then a ride on what you fixed.",color:null},
+    "ruckus": {name:"Whiteaker Night Riders",area:"Whiteaker",members:48,tags:["Night ride","Costumes"],blurb:"A small, informal crew for the solstice, equinox and full-moon rides. Speaker bikes, lights, slow roll.",color:null}
+  },
+  "cascadia-bay": {
+    "pwtc": {name:"Portland Wheelmen Touring Club",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"Downtown Portland",members:900,tags:["No-drop","Quiet roads"],blurb:"Portland's big touring club. Daily rides at every pace, from Sauvie Island flats to the Chehalem hills.",color:null},
+    "oregon-randos": {name:"Oregon Randonneurs",area:"Downtown Portland",members:260,tags:["Big day","Brevet"],blurb:"Brevets from 200 to 1200 km, with controls, cue sheets and a lot of night riding.",color:null},
+    "nwta": {name:"Northwest Trail Alliance",nonprofit:true,roleTitles:{owner:"Board chair",admin:"Ride leader",member:"Member"},area:"Powell Butte",members:540,tags:["Trail work","Technical"],blurb:"Portland's mountain bike advocates. Trail work and rides at Powell Butte, Gateway Green and Sandy Ridge.",color:null},
+    "ccc": {name:"Community Cycling Center",nonprofit:true,roleTitles:{owner:"Director",admin:"Ride leader",member:"Member"},area:"Alberta",members:210,tags:["Beginner-friendly","Borrow-a-bike"],blurb:"Nonprofit shop on NE Alberta. Learn-to-ride classes, loaner bikes and slow community rides.",color:null},
+    "kidical-pdx": {name:"Kidical Mass PDX",area:"Sellwood",members:150,tags:["Kids welcome","No-drop"],blurb:"Family rides on quiet streets. Trailers, tagalongs and training wheels welcome.",color:null},
+    "zoobomb": {name:"Zoobomb",area:"Downtown Portland",members:180,tags:["Night ride","Weird"],blurb:"Every Sunday night since 2002: MAX up to the zoo on tiny bikes, then down the West Hills. Repeat.",color:null}
+  },
+  "alta-mesa": {
+    "tbag": {name:"Tempe Bicycle Action Group",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"Tempe",members:230,tags:["No-drop","Beginner-friendly"],blurb:"TBAG: bike advocacy and friendly rides around Tempe Town Lake and the canal paths.",color:null},
+    "mbaa": {name:"Mountain Bike Association of Arizona",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"South Mountain",members:400,tags:["Technical","Dawn patrol"],blurb:"MBAA rides and trail days on South Mountain and around the valley. Rolling at first light before the heat.",color:null},
+    "bike-saviours": {name:"Bike Saviours",nonprofit:true,roleTitles:{owner:"Coordinator",admin:"Volunteer lead",member:"Member"},area:"Tempe",members:95,tags:["Borrow-a-bike","Beginner-friendly"],blurb:"Tempe's volunteer bike collective. Fix your own bike with help, then ride it with us.",color:null}
+  },
+  "lakeshore": {
+    "chicago-cc": {name:"Chicago Cycling Club",area:"Lakeshore East",members:700,tags:["No-drop","Quiet roads"],blurb:"Weekend rides at every pace, from lakefront spins to century days up the North Shore.",color:null},
+    "active-trans": {name:"Active Transportation Alliance",nonprofit:true,roleTitles:{owner:"Director",admin:"Ride marshal",member:"Member"},area:"Streeterville",members:350,tags:["Beginner-friendly","No-drop"],blurb:"Chicago's walking, biking and transit advocates. Community rides and the car-free Bike the Drive.",color:null},
+    "critical-mass-chi": {name:"Chicago Critical Mass",area:"Streeterville",members:400,tags:["Night ride","No-drop"],blurb:"Last Friday of every month from Daley Plaza. The route is picked on the day.",color:null},
+    "cambr": {name:"Chicago Area Mountain Bikers",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"Palos",members:260,tags:["Technical","Trail work"],blurb:"CAMBr: trail stewardship and rides in the Palos and Deer Grove forest preserves.",color:null}
+  },
+  "harbor-hill": {
+    "crw": {name:"Charles River Wheelmen",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"Arlington",members:850,tags:["No-drop","Quiet roads"],blurb:"Greater Boston's touring club. Weekend rides out of the city on quiet New England roads.",color:null},
+    "bnb": {name:"Bikes Not Bombs",nonprofit:true,roleTitles:{owner:"Director",admin:"Ride leader",member:"Member"},area:"Jamaica Plain",members:180,tags:["Beginner-friendly","Borrow-a-bike"],blurb:"Jamaica Plain bike shop and youth programs. Community rides on the Southwest Corridor.",color:null},
+    "critical-mass-bos": {name:"Boston Critical Mass",area:"Boston Common",members:220,tags:["Night ride","No-drop"],blurb:"Last Friday of every month from Copley Square. Slow, loud, together.",color:null},
+    "nemba": {name:"NEMBA Greater Boston",nonprofit:true,roleTitles:{owner:"President",admin:"Ride leader",member:"Member"},area:"Middlesex Fells",members:300,tags:["Technical","Trail work"],blurb:"New England Mountain Bike Association's Boston chapter. Trail work and rides in the Fells.",color:null},
+    "landrys": {name:"Landry's Bicycles",commercial:true,roleTitles:{owner:"Owner",admin:"Shop ride lead",member:"Rider"},area:"Cambridge",members:90,tags:["No-drop","Tempo"],blurb:"Shop rides from Landry's on the Minuteman: a no-drop weekday spin and a brisker Saturday loop.",color:null}
+  }
+};

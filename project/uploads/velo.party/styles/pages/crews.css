@@ -1,0 +1,110 @@
+.crews-body {
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.crewcard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface-card);
+  border: var(--bw-thick) solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition:
+    transform var(--dur-fast),
+    box-shadow var(--dur-fast);
+}
+.crewcard:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.crewcard__bar {
+  height: 12px;
+}
+.crewcard__body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.crewcard__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.02;
+}
+.crewcard__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.crewcard__meta svg {
+  width: 14px;
+  height: 14px;
+  color: var(--coral-500);
+  flex: none;
+}
+.crewcard__desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0;
+}
+.crewcard__people {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-block: 2px solid var(--paper-3);
+}
+.facestack {
+  display: flex;
+}
+.facestack .avatar {
+  margin-left: -9px;
+  border: 2px solid var(--surface-card);
+}
+.facestack .avatar:first-child {
+  margin-left: 0;
+}
+.crewcard__members {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.crewcard__members b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ink);
+}
+.crewcard__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.crewcard__go {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.crewcard__go svg {
+  width: 16px;
+  height: 16px;
+}

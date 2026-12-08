@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Post a ride — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/submit.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<section class="sub-head">
+  <div class="wrap">
+    <span class="eyebrow">Host a ride</span>
+    <h1 class="sub-title">Got an urge to ride or<br>a <em>route you want to try?</em></h1>
+  </div>
+</section>
+
+<section class="sub-body">
+  <div class="wrap-lg sub-grid">
+    <aside>
+      <div class="aside-card">
+        <h3>Before you post</h3>
+        <ul class="guide">
+          <li>Every velo.party ride is <span data-term="No-drop">no-drop</span> — we wait and regroup so nobody's left behind.</li>
+          <li>All bikes and abilities are welcome. If it suits first-timers, say so.</li>
+          <li>Be honest about distance, pace and surfaces so riders can pick the right day.</li>
+          <li>Name a meeting spot that's easy to find, plus a rough finish time.</li>
+        </ul>
+      </div>
+      <div class="aside-card">
+        <h3>What the ratings mean</h3>
+        <dl class="rate-guide">
+          <dt><span data-term="Spicy">Spicy</span> — how fast</dt>
+          <dd>1 very easy · 5 fast. Rate the pace, not the distance.</dd>
+          <dt><span data-term="Rowdy">Rowdy</span> — how technical</dt>
+          <dd>1 smooth roads · 5 rough trails.</dd>
+        </dl>
+        <a class="guide-link" href="glossary.html">See the full glossary →</a>
+      </div>
+    </aside>
+
+    <form class="formcard" onsubmit="return false">
+      <div class="formcard__head">
+        <h2>Post a ride</h2>
+        <span class="badge">Takes ~3 minutes</span>
+      </div>
+      <div class="formcard__body">
+        <div class="fgrid">
+          <div class="field field--full">
+            <label>Ride name <span class="req">*</span></label>
+            <input type="text" placeholder="e.g. Mossback Gravel Meander" />
+            <span class="hint">Give it some character — this is the first thing people see.</span>
+          </div>
+          <div class="field">
+            <label>Hosted by <span class="req">*</span></label>
+            <input type="text" placeholder="Select users and/or crews" />
+          </div>
+          <div class="field">
+            <label>Date <span class="req">*</span></label>
+            <input type="date" />
+          </div>
+          <div class="field">
+            <label>Start location <span class="req">*</span></label>
+            <div class="placesearch" id="placeSearch">
+              <input type="text" id="placeInput" autocomplete="off" placeholder="Search a place — café, park, landmark…" />
+              <div class="placesearch__menu" id="placeMenu" role="listbox" hidden></div>
+            </div>
+            <div class="placesearch__picked" id="placePicked" hidden></div>
+          </div>
+          <div class="field">
+            <label>Roll-out time <span class="req">*</span></label>
+            <input type="time" value="08:30" />
+          </div>
+          <div class="field">
+            <label>Back by</label>
+            <input type="time" value="12:30" />
+          </div>
+          <div class="field">
+            <label>Distance (km) <span class="req">*</span></label>
+            <input type="number" placeholder="45" />
+          </div>
+          <div class="field">
+            <label>Elevation gain (m)</label>
+            <input type="number" placeholder="360" />
+          </div>
+          <div class="field field--full">
+            <label>Route surfaces</label>
+            <div class="surf-pick">
+              <label><input type="checkbox" checked /><span class="chip"><span class="surf-dot surf-dot--tarmac"></span>Road</span></label>
+              <label><input type="checkbox" /><span class="chip"><span class="surf-dot surf-dot--gravel"></span>Gravel</span></label>
+              <label><input type="checkbox" /><span class="chip"><span class="surf-dot surf-dot--dirt"></span>Dirt</span></label>
+              <label><input type="checkbox" /><span class="chip"><span class="surf-dot surf-dot--single"></span>Trail</span></label>
+              <label><input type="checkbox" /><span class="chip"><span class="surf-dot" style="background:var(--sky-500)"></span>Shared path</span></label>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label>Tags</label>
+            <div class="tagbox" id="tagbox">
+              <div class="tagbox__control" id="tagControl">
+                <span class="tagbox__tags" id="tagTokens"></span>
+                <input type="text" id="tagInput" class="tagbox__input" autocomplete="off" spellcheck="false"
+                       role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="tagMenu"
+                       placeholder="Search tags or type your own…" />
+              </div>
+              <div class="tag-menu" id="tagMenu">
+                <div class="tag-menu__head"><span id="tagMenuTitle">Tap to add</span><span id="tagMenuMeta"></span></div>
+                <div class="tag-grid" id="tagGrid" role="listbox" aria-label="Available tags"></div>
+              </div>
+            </div>
+            <span class="hint">Tap a pill to add it, or type to fuzzy-search and coin a new one.</span>
+          </div>
+          <div class="field">
+            <label data-term="Spicy">Spicy 🌶</label>
+            <div class="pickrow spice">
+              <input type="radio" name="spice" id="s1" /><label for="s1">1</label>
+              <input type="radio" name="spice" id="s2" /><label for="s2">2</label>
+              <input type="radio" name="spice" id="s3" checked /><label for="s3">3</label>
+              <input type="radio" name="spice" id="s4" /><label for="s4">4</label>
+              <input type="radio" name="spice" id="s5" /><label for="s5">5</label>
+            </div>
+            <span class="hint">How fast is the pace?</span>
+          </div>
+          <div class="field">
+            <label data-term="Rowdy">Rowdy 🎉</label>
+            <div class="pickrow rowdy">
+              <input type="radio" name="rowdy" id="r1" /><label for="r1">1</label>
+              <input type="radio" name="rowdy" id="r2" checked /><label for="r2">2</label>
+              <input type="radio" name="rowdy" id="r3" /><label for="r3">3</label>
+              <input type="radio" name="rowdy" id="r4" /><label for="r4">4</label>
+              <input type="radio" name="rowdy" id="r5" /><label for="r5">5</label>
+            </div>
+            <span class="hint">How rough is the route?</span>
+          </div>
+          <div class="field field--full">
+            <label>Route</label>
+            <select id="routeSel"></select>
+            <div id="routeNew" hidden style="margin-top:12px; display:grid; gap:12px;">
+              <input type="text" id="routeNewName" placeholder="Route name" />
+              <input type="url" id="routeNewUrl" placeholder="Strava / Komoot / RideWithGPS URL" />
+            </div>
+            <span class="hint">Pick one of your saved routes, or add a new one.</span>
+          </div>
+          <div class="field field--full">
+            <label>Description <span class="req">*</span></label>
+            <textarea placeholder="The vibe, the stops, what to bring, who it's for. This is your chance to pitch your ride."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="formcard__foot">
+        <p>We review every post — usually live within a day.</p>
+        <button class="btn btn--mint" type="submit">Post my ride →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/submit.js"></script>
+</body>
+</html>

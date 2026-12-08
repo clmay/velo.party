@@ -1,0 +1,106 @@
+.routes-body {
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.routecard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface-card);
+  border: var(--bw-thick) solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition:
+    transform var(--dur-fast),
+    box-shadow var(--dur-fast);
+}
+.routecard:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.routecard__body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+}
+.routecard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.routecard__saves {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-4);
+  letter-spacing: 0.04em;
+}
+.routecard__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.05;
+}
+.routecard__area {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.routecard__area svg {
+  width: 14px;
+  height: 14px;
+  color: var(--coral-500);
+  flex: none;
+}
+.routecard__stats {
+  display: flex;
+  gap: 20px;
+  padding: 9px 0;
+  border-block: 2px solid var(--paper-3);
+}
+.routecard__stats span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.routecard__stats b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--ink);
+}
+.routecard__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.routecard__go {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-top: 2px;
+}
+.routecard__go svg {
+  width: 16px;
+  height: 16px;
+}

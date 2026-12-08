@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- Pending invitations band, shared by Dashboard, Rides and Crews. Props: title ("{n} pending invitations"), invites (rows with eyebrow, name, sub, color, onOpen, and either rsp — the Respond menu — or acts/hasActs/askText — plain action buttons and links). -->
+<section aria-label="{{ title }}" style="background:var(--sun-tint,#fdf3d8);color:var(--text,#16241d)">
+  <h2 style="margin:0;padding:9px 18px 7px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text,#16241d);line-height:1.4">{{ title }}</h2>
+  <ul role="list" style="list-style:none;margin:0;padding:0">
+    <sc-for list="{{ invites }}" as="iv" hint-placeholder-count="2">
+      <li style="display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:11px 18px;border-top:1px solid var(--sun-line,#e9dcb4)">
+        <span aria-hidden="true" style="flex:none;width:5px;align-self:stretch;min-height:24px;background:{{ iv.color }}"></span>
+        <div style="flex:1 1 320px;min-width:0;display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden">
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted,#5a655a)">{{ iv.eyebrow }}</span>
+          <h3 style="flex:none;margin:0;font-size:17px;font-weight:600;line-height:1.2"><button type="button" sc-camel-on-click="{{ iv.onOpen }}" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer" style-hover="text-decoration:underline;text-underline-offset:3px">{{ iv.name }}</button></h3>
+          <span title="{{ iv.sub }}" style="min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--muted-2,#414c45)">{{ iv.sub }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+        <sc-if value="{{ iv.hasActs }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ iv.askText }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;font-weight:600;color:var(--text,#16241d)">{{ iv.askText }}</p></sc-if>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ iv.acts }}" as="x" hint-placeholder-count="2">
+              <sc-if value="{{ x.isBtn }}" hint-placeholder-val="{{ true }}"><button type="button" sc-camel-on-click="{{ x.onClick }}" style="border:2px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer">{{ x.label }}</button></sc-if>
+              <sc-if value="{{ x.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ x.href }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;border:2px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none">{{ x.label }}</a></sc-if>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ iv.rsp.showMenu }}" hint-placeholder-val="{{ true }}">
+          <div data-sortmenu="respond" style="position:relative;display:inline-flex">
+            <button type="button" sc-camel-on-click="{{ iv.rsp.toggle }}" aria-haspopup="menu" aria-expanded="{{ iv.rsp.openStr }}" style="display:flex;align-items:center;gap:8px;border:2px solid #2f7a52;background:#2f7a52;color:#fff;padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer"><span>{{ iv.rsp.label }}</span><span aria-hidden="true" style="font-size:9px">▼</span></button>
+            <sc-if value="{{ iv.rsp.open }}" hint-placeholder-val="{{ false }}">
+              <div role="menu" style="position:absolute;top:calc(100% + 6px);left:{{ iv.rsp.left }};right:{{ iv.rsp.right }};z-index:60;min-width:190px;background:var(--surface,#fff);border:2px solid var(--line,#16241d);box-shadow:5px 5px 0 rgba(12,20,16,0.35);display:flex;flex-direction:column">
+                <sc-for list="{{ iv.rsp.opts }}" as="o" hint-placeholder-count="3">
+                  <button type="button" role="menuitem" sc-camel-on-click="{{ o.onClick }}" style="border:0;border-bottom:1px solid var(--rule,#e6e0d2);background:var(--surface,#fff);color:{{ o.fg }};padding:11px 14px;font-size:15px;font-weight:600;text-align:left;cursor:pointer" style-hover="background:var(--hover,#f0ebde)">{{ o.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ iv.rsp.confirm }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;font-size:14px;font-weight:600;color:var(--red-text,#b4402a);max-width:44ch">{{ iv.rsp.confirm }}</p>
+          <div style="display:flex;gap:8px">
+            <button type="button" sc-camel-on-click="{{ iv.rsp.onConfirm }}" style="border:2px solid #b4402a;background:var(--surface,#fff);color:var(--red-text,#b4402a);padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer">{{ iv.rsp.confirmLabel }}</button>
+            <button type="button" sc-camel-on-click="{{ iv.rsp.onCancel }}" style="border:2px solid var(--line,#16241d);background:var(--surface,#fff);color:var(--text,#16241d);padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer">Cancel</button>
+          </div>
+        </sc-if>
+      </div>
+      </li>
+    </sc-for>
+  </ul>
+  <div aria-hidden="true" style="height:1px;margin:0 18px;background:var(--sun-line,#e9dcb4)"></div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:900},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2 pending invitations&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;invites&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;array — invitation rows from Application.dc.html&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

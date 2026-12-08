@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- Location dialog (role=dialog, aria-modal): place search, suggestions, detect, radius slider. Esc cancels (handled in Application.dc.html). Reads from `app`. -->
+  <sc-if value="{{ app.pickerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:200;background:rgba(12,20,16,0.86);display:flex;align-items:center;justify-content:center;padding:40px 20px;overflow:auto">
+      <div role="dialog" aria-modal="true" aria-label="Choose a location" style="background:var(--page,#f5f1e8);border:2px solid var(--line,#16241d);width:100%;max-width:640px">
+        <div style="background:var(--chrome,#1c3327);color:#f4f1e6;padding:24px;display:flex;align-items:flex-start;justify-content:space-between;gap:18px">
+          <div>
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#b6ccbb;margin:0 0 8px">{{ app.pickerEyebrow }}</p>
+            <h2 style="font-family:'Newsreader',Georgia,serif;font-size:26px;font-weight:600;color:#f4f1e6">Where are you riding?</h2>
+          </div>
+          <sc-if value="{{ app.canDismiss }}" hint-placeholder-val="{{ false }}">
+            <button type="button" sc-camel-on-click="{{ app.cancelPickerX }}" aria-label="Close" style="border:2px solid #557162;background:transparent;color:#f4f1e6;width:34px;height:34px;flex:none;cursor:pointer;font-size:16px;line-height:1">✕</button>
+          </sc-if>
+        </div>
+
+        <div style="padding:24px">
+          <button type="button" sc-camel-on-click="{{ app.detectLocation }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--line,#16241d);background:{{ app.detectBg }};color:var(--text,#16241d);padding:13px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer">
+            <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex:none"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path><circle cx="12" cy="12" r="8"></circle></svg>
+            {{ app.detectLabel }}
+          </button>
+          <sc-if value="{{ app.detectNote }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:14px;color:{{ app.detectNoteColor }};margin:12px 0 0">{{ app.detectNote }}</p>
+          </sc-if>
+
+          <div style="margin-top:24px">
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text,#16241d);margin:0 0 12px">Or pick a start point</p>
+            <label style="display:flex;align-items:center;gap:9px;border:2px solid var(--line,#16241d);background:var(--surface,#fff);padding:10px 14px">
+              <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="#5a655a" stroke-width="2" stroke-linecap="round" style="width:15px;height:15px;flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4.5-4.5"></path></svg>
+              <input type="search" placeholder="Address, place name or coordinates" ref="{{ app.placeInputRef }}" sc-camel-auto-focus="{{ true }}" value="{{ app.placeQuery }}" sc-camel-on-change="{{ app.onPlaceSearch }}" sc-camel-on-input="{{ app.onPlaceSearch }}" sc-camel-on-key-down="{{ app.onPlaceKeys }}" sc-camel-on-focus="{{ app.onPlaceFocus }}" style="border:0;outline:none;background:transparent;font-size:15px;color:var(--text,#16241d);width:100%">
+            </label>
+            <p style="font-size:13px;color:var(--muted,#5a655a);margin:8px 0 0">Never sold or shared. Only used for lookup on <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener" style="color:var(--moss-text,#2f7a52);text-decoration:underline;text-underline-offset:2px">OpenStreetMap</a>.</p>
+            <sc-if value="{{ app.showSuggestions }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:8px;border:2px solid var(--line,#16241d);background:var(--surface,#fff);max-height:260px;overflow:auto">
+                <sc-for list="{{ app.placeOptions }}" as="p" hint-placeholder-count="4">
+                  <button type="button" sc-camel-on-click="{{ p.onClick }}" sc-camel-on-mouse-move="{{ p.onHover }}" style="border:0;border-bottom:1px solid var(--rule,#e6e0d2);border-left:4px solid {{ p.edge }};background:{{ p.bg }};padding:12px 16px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:18px;width:100%">
+                    <span style="flex:1;min-width:0">
+                      <span style="display:block;font-size:16px;font-weight:600;color:var(--text,#16241d);line-height:1.3">{{ p.label }}</span>
+                      <span style="display:block;font-size:13px;color:var(--muted,#5a655a);margin-top:2px">{{ p.sub }}</span>
+                    </span>
+                    <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a)">{{ p.ridesLabel }}</span>
+                  </button>
+                </sc-for>
+                <sc-if value="{{ app.noPlaceMatch }}" hint-placeholder-val="{{ false }}">
+                  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a);text-align:center;padding:18px 0;margin:0">{{ app.noPlaceMatch }}</p>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--line-soft,#ddd5c4)">
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text,#16241d);margin:0 0 12px">Search radius</p>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px">
+              <span style="font-family:'Newsreader',Georgia,serif;font-size:24px;font-weight:600;color:var(--text,#16241d);line-height:1">{{ app.rs.label }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:{{ app.rs.nearFg }}">{{ app.rs.nearLabel }}</span>
+            </div>
+            <div ref="{{ app.rs.track }}" sc-camel-on-pointer-down="{{ app.rs.down }}" style="position:relative;height:28px;margin:0 11px;cursor:pointer;touch-action:none;user-select:none">
+              <div style="position:absolute;left:-11px;right:-11px;top:12px;height:4px;background:var(--rule,#e6e0d2)"></div>
+              <div style="position:absolute;left:-11px;top:12px;height:4px;background:#2f7a52;width:calc({{ app.rs.pct }} + 11px)"></div>
+              <sc-if value="{{ app.rs.hasNear }}" hint-placeholder-val="{{ false }}">
+                <div title="{{ app.rs.nearLabel }}" style="position:absolute;top:6px;left:{{ app.rs.nearPct }};width:2px;height:16px;margin-left:-1px;background:{{ app.rs.nearFg }}"></div>
+              </sc-if>
+              <div role="slider" sc-camel-tab-index="0" aria-label="Search radius" aria-valuemin="1" aria-valuemax="{{ app.rs.valueMax }}" aria-valuenow="{{ app.rs.valueNow }}" sc-camel-on-key-down="{{ app.rs.key }}" style="position:absolute;top:3px;left:{{ app.rs.pct }};width:22px;height:22px;margin-left:-11px;box-sizing:border-box;background:var(--surface,#fff);border:2px solid var(--line,#16241d);cursor:grab"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5a655a)">
+              <span>{{ app.rs.min }}</span>
+              <span>{{ app.rs.max }}</span>
+            </div>
+          </div>
+
+          <sc-if value="{{ app.previewLabel }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:20px;padding-top:14px;border-top:1px dashed var(--line-soft,#9aa79c);display:flex;align-items:baseline;gap:12px">
+              <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted,#5a655a)">In range</span>
+              <span style="flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--text,#16241d)">{{ app.previewLabel }}</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ app.canDismiss }}" hint-placeholder-val="{{ false }}">
+            <button type="button" sc-camel-on-click="{{ app.closePicker }}" style="width:100%;margin-top:24px;border:2px solid #2f7a52;background:#2f7a52;color:#fff;padding:13px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer">Done</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180},&quot;app&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object — the app's render values (Application.dc.html passes its own)&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

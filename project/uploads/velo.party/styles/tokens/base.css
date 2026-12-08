@@ -1,0 +1,109 @@
+/* ============================================================
+   Velo.party — Base layer
+   Light, opt-in baseline. Sets page defaults and a few brand
+   utilities (grid-paper texture, eyebrow label, focus). Keep
+   component styling in the components themselves.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text-body);
+  font-family: var(--body-font);
+  font-size: var(--text-base);
+  line-height: var(--body-leading);
+  font-weight: var(--body-weight);
+}
+
+/* Headings default to the display family */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  color: var(--text-strong);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-snug);
+  margin: 0 0 var(--space-4);
+}
+
+a {
+  color: var(--moss-700);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+a:hover {
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--fern-300);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: var(--radius-sm);
+}
+
+/* ---- Brand utility: mono eyebrow label ---- */
+.velo-eyebrow {
+  font-family: var(--label-font);
+  font-weight: var(--label-weight);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ---- Brand utility: birch grid-paper texture ----
+   A faint topographic-ish grid that reads as a trail map.
+   Apply to section/hero backgrounds. */
+.velo-grid-paper {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(20, 32, 25, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 32, 25, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---- Brand utility: dot-grid (sparser/legend style) ---- */
+.velo-dot-paper {
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    rgba(20, 32, 25, 0.1) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+}
+
+/* ---- Brand utility: candy diagonal hazard stripe ----
+   Used for ride-status accents and footers. */
+.velo-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--ink) 0,
+    var(--ink) 12px,
+    var(--amber-500) 12px,
+    var(--amber-500) 24px
+  );
+}

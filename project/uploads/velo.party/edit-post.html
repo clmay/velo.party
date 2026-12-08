@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Edit post — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/edit-post.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<div class="crumbs" style="border-bottom:var(--bw) solid var(--ink); background:var(--paper-2);"><div class="wrap-lg" style="padding-block:12px;"><!-- biome-ignore lint/a11y/useAnchorContent: filled at runtime by the page script --><a id="back" style="font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; color:var(--ink-3); text-decoration:none; display:inline-flex; align-items:center; gap:7px;"></a></div></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--moss">News</span>
+    <h1 class="pagehead__title">Edit <em>post</em></h1>
+    <p class="pagehead__sub">Update the details, body and featured image. Changes show on the post immediately.</p>
+  </div>
+</section>
+
+<section class="ep-body">
+  <div class="wrap-lg ep-grid">
+    <form class="formcard" onsubmit="return false">
+      <div class="formcard__head"><h2>Editing post</h2><span class="pill-badge" id="kindBadge"></span></div>
+      <div class="formcard__body">
+        <div class="field">
+          <label>Title <span class="req">*</span></label>
+          <input type="text" id="fTitle" maxlength="90" placeholder="A clear, scannable headline" />
+        </div>
+        <div class="fcol2">
+          <div class="field">
+            <label>Type</label>
+            <select id="fKind"></select>
+          </div>
+          <div class="field">
+            <label>Crew</label>
+            <select id="fCrew"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Body</label>
+          <textarea id="fBody" placeholder="Write your update…"></textarea>
+        </div>
+        <div class="field">
+          <label>Featured image</label>
+          <image-slot id="epImg" class="ep-img" shape="rounded" radius="12" placeholder="Drag a photo here for the featured image"></image-slot>
+          <div class="ep-imgrow">
+            <span class="hint" id="imgHint"></span>
+            <button type="button" class="btn btn--sm btn--danger" id="removeImg" style="display:none">Remove image</button>
+          </div>
+        </div>
+      </div>
+      <div class="formcard__foot">
+        <button type="button" class="btn btn--sm btn--danger" id="deletePost">Delete post</button>
+        <div class="foot-actions">
+          <a class="btn btn--sm" id="cancel">Cancel</a>
+          <button type="button" class="btn btn--mint" id="save">Save changes</button>
+        </div>
+      </div>
+    </form>
+
+    <aside>
+      <div class="aside-card">
+        <h3>A good post</h3>
+        <ul class="guide">
+          <li>Lead with what happened or what you need — keep the title scannable.</li>
+          <li>A featured image is optional; reports love a photo, chatter rarely needs one.</li>
+          <li>Tag the right crew so the people who care see it first.</li>
+          <li>Edits keep a timestamped history, so it's fine to fix things later.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/image-slot.js"></script>
+<script src="scripts/pages/edit-post.js"></script>
+</body>
+</html>

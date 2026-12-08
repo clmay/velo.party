@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- Segmented control — every single-choice set in the app. -->
+<div role="{{ groupRole }}" aria-label="{{ label }}" style="display:flex;flex:none;align-self:flex-start;width:max-content;gap:2px;background:var(--line,#16241d);border:2px solid var(--line,#16241d);height:40px;box-sizing:border-box;max-width:100%;overflow-x:auto">
+<sc-for list="{{ items }}" as="o" hint-placeholder-count="3">
+<button type="button" role="{{ o.role }}" aria-selected="{{ o.ariaSelected }}" aria-pressed="{{ o.ariaPressed }}" sc-camel-on-click="{{ o.onClick }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:{{ o.bg }};color:{{ o.fg }};padding:0 14px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer"><sc-if value="{{ o.hasCount }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:{{ o.countBg }};color:{{ o.countFg }};font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;line-height:1">{{ o.count }}</span></sc-if>{{ o.label }}</button>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:60},&quot;opts&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{label,onClick,selected?,count?}[]&quot;},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Options&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;tabs&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+/* One joined single-choice control for the whole app.
+   opts: [{ label, onClick, selected?, count?, bg? }] — count sits in an inverted pill, ahead of the label — selected wins; else an ink bg marks the pick.
+   tabs: true renders role=tablist/tab + aria-selected; otherwise role=group + aria-pressed. */
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, tabs = !!p.tabs;
+    const items = (p.opts || []).map((o) => {
+      const sel = o.selected === "false" ? false : o.selected === "true" ? true : o.selected;
+      const on = sel != null ? !!sel : String(o.bg || "").includes("16241d");
+      return { label: o.label, onClick: o.onClick, count: o.count, hasCount: o.count != null && o.count !== "" && o.count !== false,
+        role: tabs ? "tab" : undefined, ariaSelected: tabs ? on : undefined, ariaPressed: tabs ? undefined : on,
+        bg: on ? "var(--ink-bg,#16241d)" : "var(--surface,#fff)", fg: on ? "var(--on-ink,#f4f1e6)" : "var(--text,#16241d)",
+        countBg: on ? "var(--on-ink,#f4f1e6)" : "var(--ink-bg,#16241d)", countFg: on ? "var(--ink-bg,#16241d)" : "var(--on-ink,#f4f1e6)" };
+    });
+    return { items, groupRole: tabs ? "tablist" : "group", label: p.label || "" };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Upcoming rides — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/rides.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<section class="rides-head">
+  <div class="wrap">
+    <span class="eyebrow eyebrow--moss">Rides</span>
+    <h1 class="rides-title">Upcoming <em>rides</em></h1>
+    <p class="rides-sub">Upcoming group rides near you — RSVP to save your spot, then filter by vibe, distance and effort.</p>
+  </div>
+</section>
+
+<div class="wrap-lg" style="padding-block:var(--space-6)">
+  <div id="bar"></div>
+</div>
+
+<section class="view">
+  <div class="wrap-lg">
+    <div id="agendaView"></div>
+    <div id="calendarView" class="hidden">
+      <div class="calbar">
+        <div class="monthnav">
+          <button type="button" class="navbtn" id="prevMonth" aria-label="Previous month"><span class="ico-prev"></span></button>
+          <div class="dsel">
+            <select id="monthSel" aria-label="Month"></select>
+            <span class="dsel__chev" aria-hidden="true">▾</span>
+          </div>
+          <div class="dsel dsel--yr">
+            <select id="yearSel" aria-label="Year"></select>
+            <span class="dsel__chev" aria-hidden="true">▾</span>
+          </div>
+          <button type="button" class="navbtn" id="nextMonth" aria-label="Next month"><span class="ico-next"></span></button>
+        </div>
+        <div class="callegend">
+          <span><span class="surf-dot surf-dot--tarmac"></span>Road</span>
+          <span><span class="surf-dot surf-dot--path"></span>Shared path</span>
+          <span><span class="surf-dot surf-dot--gravel"></span>Gravel</span>
+          <span><span class="surf-dot surf-dot--dirt"></span>Dirt</span>
+          <span><span class="surf-dot surf-dot--single"></span>Trail</span>
+        </div>
+      </div>
+      <div class="cal">
+        <div class="dow"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        <div class="weeks" id="weeks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/filterbar.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/rides.js"></script>
+</body>
+</html>

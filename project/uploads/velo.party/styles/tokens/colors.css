@@ -1,0 +1,100 @@
+/* ============================================================
+   Velo.party — Color tokens
+   Punchy brutalism × pop-y temperate rainforest.
+   ============================================================ */
+
+:root {
+  /* --- Paper / base (warm birch, like trail maps) --- */
+  --paper: #f4efe0;
+  --paper-2: #ebe3cd;
+  --paper-3: #e0d6ba;
+  --surface: #fffdf5;
+  --surface-2: #fbf7ea;
+
+  /* --- Ink (green-black canopy) --- */
+  --ink: #142019;
+  --ink-2: #2c3a31;
+  --ink-3: #4f5f54;
+  --ink-4: #788578;
+
+  /* --- Moss / fern (primary green ramp) --- */
+  --moss-900: #0c3320;
+  --moss-800: #0f4429;
+  --moss-700: #135b36;
+  --moss-600: #18794a;
+  --moss-500: #1f9e58;
+  --moss-400: #34be6b;
+  --fern-300: #66d86a;
+  --fern-200: #a6e98c;
+  --lichen-300: #9bdd7b;
+  --moss-100: #cdead7;
+  --lichen-100: #d6edb6;
+  --lichen-50: #e9f4d6;
+
+  /* --- Pop accents (rainforest, saturated) --- */
+  --coral-600: #c53c1c;
+  --coral-500: #f2542d;
+  --coral-200: #fbc3b2;
+  --coral-100: #fcd5c8;
+  --coral-50: #fde7df;
+
+  --amber-600: #d98a0b;
+  --amber-500: #f6a823;
+  --amber-200: #fbdc9c;
+  --amber-100: #fce6ba;
+  --amber-50: #fdf1d9;
+
+  --sky-600: #1b7fa8;
+  --sky-500: #2fa7d6;
+  --sky-200: #abdcef;
+  --sky-100: #c5e6f4;
+  --sky-50: #dff1f9;
+
+  --foxglove-600: #b12c6b;
+  --foxglove-500: #d94e8c;
+  --foxglove-200: #f2bbd6;
+  --foxglove-100: #f6cfe3;
+  --foxglove-50: #fbe4f0;
+
+  --white: #ffffff;
+  --black: #000000;
+
+  /* ===== SEMANTIC ALIASES ===== */
+  --bg: var(--paper);
+  --bg-alt: var(--paper-2);
+  --surface-card: var(--surface);
+  --surface-raised: var(--surface-2);
+
+  --text-strong: var(--ink);
+  --text-body: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --text-faint: var(--ink-4);
+  --text-on-primary: var(--white);
+  --text-on-dark: var(--lichen-50);
+
+  --primary: var(--moss-500);
+  --primary-hover: var(--moss-600);
+  --primary-press: var(--moss-700);
+  --primary-soft: var(--lichen-100);
+
+  --accent: var(--coral-500);
+  --accent-hover: var(--coral-600);
+  --accent-soft: var(--coral-50);
+
+  --border: var(--ink);
+  --border-soft: var(--ink-4);
+
+  --focus-ring: var(--sky-500);
+
+  --success: var(--moss-500);
+  --success-soft: var(--lichen-100);
+  --warning: var(--amber-500);
+  --warning-soft: var(--amber-50);
+  --danger: var(--coral-600);
+  --danger-soft: var(--coral-50);
+  --info: var(--sky-500);
+  --info-soft: var(--sky-50);
+
+  --surface-dark: var(--moss-900);
+  --surface-dark-2: var(--ink);
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- Site header: skip link target, brand, primary nav (aria-current), location button, account menu. Reads everything from `app` (Application.dc.html). -->
+  <header style="background:var(--chrome,#1c3327);color:#f4f1e6">
+    <div style="max-width:1180px;margin-inline:auto;box-sizing:border-box;padding:40px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center">
+      <button type="button" sc-camel-on-click="{{ app.goHome }}" aria-label="velo.party home" style="border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;gap:16px;text-align:left;color:#f4f1e6">
+        <span aria-hidden="true" style="width:56px;height:56px;flex:none;border:2px solid var(--line,#16241d);box-sizing:border-box;background:#f0b429;display:grid;place-items:center">
+          <svg sc-camel-view-box="0 0 26 18" fill="none" stroke="#16241d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:38px;height:auto"><circle cx="5" cy="13" r="4"></circle><circle cx="21" cy="13" r="4"></circle><path d="M5 13l4.5-8h8L21 13M9.5 5L13 13h-8M17.5 5L13 13M9.5 5L8.4 2.5M6.6 2.5h3.6M11.6 10.8L14.4 15.2M10.6 10.8h2M13.4 15.2h2M17.5 5l-1-3h2.5"></path></svg>
+        </span>
+        <span style="display:flex;flex-direction:column;gap:8px;line-height:1">
+          <span style="font-family:'Newsreader',Georgia,serif;font-size:28px;font-weight:600;letter-spacing:-0.01em;color:#f4f1e6">velo<span style="color:#f0b429">.party</span></span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.08em;color:#b6ccbb">All riders welcome.</span>
+        </span>
+      </button>
+      </div>
+      
+      <nav aria-label="Primary" style="margin:10px 0 0 15px">
+        <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;gap:10px">
+          <sc-for list="{{ app.navItems }}" as="n" hint-placeholder-count="3">
+            <li><button type="button" sc-camel-on-click="{{ n.onClick }}" aria-current="{{ n.current }}" style="height:38px;box-sizing:border-box;border:{{ n.bd }};background:transparent;color:{{ n.fg }};padding:0 15px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:border-color .12s,color .12s" style-hover="border-color:#557162;color:#f4f1e6">{{ n.label }}</button></li>
+          </sc-for>
+        </ul>
+      </nav>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="position:relative;display:inline-flex">
+      <button type="button" sc-camel-on-click="{{ app.openPicker }}" style="height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;border:2px solid #557162;background:transparent;color:#f4f1e6;padding:0 13px;font-size:14px;font-weight:600;cursor:pointer;text-align:left">
+        <sc-if value="{{ app.locMine }}" hint-placeholder-val="{{ false }}">
+          <svg sc-camel-view-box="0 0 24 24" style="width:15px;height:15px;flex:none"><circle cx="12" cy="12" r="10" fill="#f0b429" fill-opacity="0.28"></circle><circle cx="12" cy="12" r="5.5" fill="#f0b429"></circle></svg>
+        </sc-if>
+        <sc-if value="{{ app.locPicked }}" hint-placeholder-val="{{ true }}">
+          <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="#f0b429" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;flex:none"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+        </sc-if>
+        <span style="display:flex;flex-direction:column;line-height:1.25">
+          <span>{{ app.locLabel }}</span>
+          <sc-if value="{{ app.hasLoc }}" hint-placeholder-val="{{ true }}">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#b6ccbb">Within {{ app.radiusLabel }}</span>
+          </sc-if>
+        </span>
+      </button>
+      </div>
+      <sc-if value="{{ app.loggedIn }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ app.nt.wide }}" hint-placeholder-val="{{ true }}">
+        <div data-sortmenu="notif" style="position:relative;display:inline-flex">
+          <button type="button" sc-camel-on-click="{{ app.nt.toggle }}" aria-label="{{ app.nt.label }}" aria-haspopup="true" aria-expanded="{{ app.nt.expanded }}" title="Notifications" style="position:relative;height:38px;width:38px;flex:none;box-sizing:border-box;border-radius:50%;border:2px solid #557162;background:transparent;color:#f4f1e6;padding:0;display:grid;place-items:center;cursor:pointer" style-hover="border-color:#b6ccbb">
+            <svg sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:17px;height:17px;display:block"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+            <sc-if value="{{ app.nt.badge }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#f0b429;color:#16241d;border:2px solid var(--chrome,#1c3327);font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;line-height:16px;text-align:center">{{ app.nt.badge }}</span></sc-if>
+          </button>
+          <sc-if value="{{ app.nt.open }}" hint-placeholder-val="{{ false }}">
+            <div role="region" aria-label="Notifications" style="position:absolute;top:calc(100% + 6px);right:-48px;z-index:60;width:min(390px,calc(100vw - 32px));background:var(--surface,#fff);border:2px solid var(--line,#16241d);box-shadow:5px 5px 0 rgba(12,20,16,0.35);display:flex;flex-direction:column;color:var(--text,#16241d)">
+              <h2 style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Notifications</h2>
+              <sc-if value="{{ app.nt.canMarkAll }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--rule,#e6e0d2)"><span style="font-size:13px;color:var(--muted-2,#414c45)">{{ app.nt.unreadLine }}</span><button type="button" sc-camel-on-click="{{ app.nt.markAll }}" style="min-height:30px;border:0;background:none;padding:0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52)">Mark all read</button></div></sc-if>
+<sc-if value="{{ app.nt.has }}" hint-placeholder-val="{{ false }}">
+              <ul role="list" style="list-style:none;margin:0;padding:0;max-height:min(440px,60vh);overflow:auto">
+                <sc-for list="{{ app.nt.list }}" as="n" hint-placeholder-count="3">
+                  <li style="border-bottom:1px solid var(--rule,#e6e0d2);border-left:5px solid {{ n.color }};background:{{ n.bg }}">
+                    <button type="button" sc-camel-on-click="{{ n.onOpen }}" style="display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:transparent;padding:12px 14px;text-align:left;cursor:pointer;color:inherit" style-hover="background:var(--hover,#f0ebde)">
+                      <span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px">
+                        <span style="display:flex;justify-content:space-between;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted,#5a655a)"><span>{{ n.kind }}</span><span style="flex:none;letter-spacing:0.08em">{{ n.ago }}</span></span>
+                        <span style="font-size:14px;font-weight:600;line-height:1.35;color:var(--text,#16241d);text-wrap:pretty">{{ n.title }}</span>
+                        <span style="font-size:13px;line-height:1.4;color:var(--muted-2,#414c45)">{{ n.sub }}</span>
+                      </span>
+                      <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%;background:#b4402a"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Unread</span></span></sc-if>
+                    </button>
+                    <sc-if value="{{ n.hasActs }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:8px;padding:0 14px 12px">
+                        <sc-if value="{{ n.askText }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13px;font-weight:600;color:var(--text,#16241d)">{{ n.askText }}</p></sc-if>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                          <sc-for list="{{ n.acts }}" as="x" hint-placeholder-count="2">
+                            <sc-if value="{{ x.isBtn }}" hint-placeholder-val="{{ true }}"><button type="button" sc-camel-on-click="{{ x.onClick }}" aria-pressed="{{ x.pressed }}" style="min-height:34px;box-sizing:border-box;border:2px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer">{{ x.label }}</button></sc-if>
+                            <sc-if value="{{ x.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ x.href }}" target="_blank" rel="noopener" sc-camel-on-click="{{ x.onClick }}" style="min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center;border:2px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none">{{ x.label }}</a></sc-if>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+                  </li>
+                </sc-for>
+              </ul>
+              </sc-if>
+              <sc-if value="{{ app.nt.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:22px 16px;display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:15px;font-weight:600;color:var(--text,#16241d)">{{ app.nt.emptyTitle }}</p><p style="margin:0;font-size:14px;line-height:1.45;color:var(--muted-2,#414c45)">{{ app.nt.emptyBody }}</p></div></sc-if>
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--line,#16241d);padding:0 14px">
+                <a href="#/activity" sc-camel-on-click="{{ app.nt.onActivity }}" style="display:flex;align-items:center;min-height:40px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52);text-decoration:none">All activity →</a>
+                <button type="button" sc-camel-on-click="{{ app.nt.onSettings }}" style="min-height:40px;border:0;background:none;padding:0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52)">Notification settings →</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        </sc-if>
+        <div data-sortmenu="acct" style="position:relative;display:inline-flex">
+          <button type="button" sc-camel-on-click="{{ app.acctMenuToggle }}" title="{{ app.userName }}" aria-label="{{ app.nt.acctLabel }}" aria-haspopup="true" aria-expanded="{{ app.acctMenuOpen }}" style="position:relative;height:38px;box-sizing:border-box;border-radius:50%;border:2px solid #557162;background:transparent;color:#f4f1e6;width:38px;flex:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600">{{ app.userInitials }}<sc-if value="{{ app.nt.acctBadge }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:#f0b429;color:#16241d;border:2px solid var(--chrome,#1c3327);font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;line-height:16px;text-align:center">{{ app.nt.acctBadge }}</span></sc-if></button>
+          <sc-if value="{{ app.acctMenuOpen }}" hint-placeholder-val="{{ false }}">
+            <div role="{{ app.nt.acctRole }}" aria-label="{{ app.nt.acctLabel }}" style="position:absolute;top:calc(100% + 6px);right:0;z-index:60;min-width:250px;width:max-content;max-width:calc(100vw - 32px);max-height:calc(100vh - 150px);overflow:auto;background:var(--surface,#fff);border:2px solid var(--line,#16241d);box-shadow:5px 5px 0 rgba(12,20,16,0.35);display:flex;flex-direction:column">
+              <sc-if value="{{ app.nt.narrow }}" hint-placeholder-val="{{ false }}">
+                <section aria-label="Notifications" style="width:min(360px,calc(100vw - 36px));border-bottom:2px solid var(--line,#16241d);display:flex;flex-direction:column">
+                  <h2 style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Notifications</h2>
+                  <sc-if value="{{ app.nt.canMarkAll }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid var(--rule,#e6e0d2)"><span style="font-size:13px;color:var(--muted-2,#414c45)">{{ app.nt.unreadLine }}</span><button type="button" sc-camel-on-click="{{ app.nt.markAll }}" style="min-height:30px;border:0;background:none;padding:0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52)">Mark all read</button></div></sc-if>
+<sc-if value="{{ app.nt.has }}" hint-placeholder-val="{{ false }}">
+                    <ul role="list" style="list-style:none;margin:0;padding:0">
+                      <sc-for list="{{ app.nt.shortList }}" as="n" hint-placeholder-count="3">
+                        <li style="border-bottom:1px solid var(--rule,#e6e0d2);border-left:5px solid {{ n.color }};background:{{ n.bg }}">
+                          <button type="button" sc-camel-on-click="{{ n.onOpen }}" style="display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:transparent;padding:12px 14px;text-align:left;cursor:pointer;color:inherit" style-hover="background:var(--hover,#f0ebde)">
+                            <span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px">
+                              <span style="display:flex;justify-content:space-between;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted,#5a655a)"><span>{{ n.kind }}</span><span style="flex:none;letter-spacing:0.08em">{{ n.ago }}</span></span>
+                              <span style="font-size:14px;font-weight:600;line-height:1.35;color:var(--text,#16241d);text-wrap:pretty">{{ n.title }}</span>
+                              <span style="font-size:13px;line-height:1.4;color:var(--muted-2,#414c45)">{{ n.sub }}</span>
+                            </span>
+                            <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%;background:#b4402a"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Unread</span></span></sc-if>
+                          </button>
+                    <sc-if value="{{ n.hasActs }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:8px;padding:0 14px 12px">
+                        <sc-if value="{{ n.askText }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13px;font-weight:600;color:var(--text,#16241d)">{{ n.askText }}</p></sc-if>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                          <sc-for list="{{ n.acts }}" as="x" hint-placeholder-count="2">
+                            <sc-if value="{{ x.isBtn }}" hint-placeholder-val="{{ true }}"><button type="button" sc-camel-on-click="{{ x.onClick }}" aria-pressed="{{ x.pressed }}" style="min-height:34px;box-sizing:border-box;border:2px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer">{{ x.label }}</button></sc-if>
+                            <sc-if value="{{ x.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ x.href }}" target="_blank" rel="noopener" sc-camel-on-click="{{ x.onClick }}" style="min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center;border:2px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};padding:5px 11px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none">{{ x.label }}</a></sc-if>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-if>
+                        </li>
+                      </sc-for>
+                    </ul>
+                  </sc-if>
+                  <sc-if value="{{ app.nt.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;display:flex;flex-direction:column;gap:4px"><p style="margin:0;font-size:15px;font-weight:600;color:var(--text,#16241d)">{{ app.nt.emptyTitle }}</p><p style="margin:0;font-size:14px;line-height:1.45;color:var(--muted-2,#414c45)">{{ app.nt.emptyBody }}</p></div></sc-if>
+                  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 14px">
+                    <sc-if value="{{ app.nt.moreLabel }}" hint-placeholder-val="{{ false }}"><button type="button" sc-camel-on-click="{{ app.nt.toggleAll }}" aria-expanded="{{ app.nt.allShown }}" style="min-height:44px;border:0;background:none;padding:0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52)">{{ app.nt.moreLabel }}</button></sc-if>
+                    <a href="#/activity" sc-camel-on-click="{{ app.nt.onActivity }}" style="display:flex;align-items:center;min-height:44px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52);text-decoration:none">All activity →</a>
+                    <button type="button" sc-camel-on-click="{{ app.nt.onSettings }}" style="margin-left:auto;min-height:44px;border:0;background:none;padding:0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--moss-text,#2f7a52)">Settings →</button>
+                  </div>
+                </section>
+              </sc-if>
+              <button type="button" role="{{ app.nt.acctItemRole }}" sc-camel-on-click="{{ app.acctOpenProfile }}" style="display:flex;align-items:center;gap:12px;border:0;border-bottom:2px solid var(--line,#16241d);background:var(--surface,#fff);padding:14px;text-align:left;cursor:pointer" style-hover="background:var(--hover,#f0ebde)">
+                <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--chrome,#1c3327);color:#f4f1e6;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600">{{ app.userInitials }}</span>
+                <span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px">
+                  <span style="font-size:15px;font-weight:600;color:var(--text,#16241d)">{{ app.userName }}</span>
+                  <span style="font-size:13px;font-weight:600;color:var(--moss-text,#2f7a52)">View profile</span>
+                </span>
+                <span aria-hidden="true" style="flex:none;font-size:16px;color:var(--moss-text,#2f7a52)">→</span>
+              </button>
+              <sc-for list="{{ app.acctMenuItems }}" as="o" hint-placeholder-count="4">
+                <div style="position:relative;display:flex;align-items:stretch;border-bottom:1px solid var(--rule,#e6e0d2);background:var(--surface,#fff)" style-hover="background:var(--hover,#f0ebde)">
+<button type="button" role="{{ app.nt.acctItemRole }}" sc-camel-on-click="{{ o.onClick }}" style="display:flex;align-items:center;justify-content:flex-start;gap:10px;flex:1;width:100%;min-width:0;border:0;background:transparent;color:var(--text,#16241d);padding:11px 14px;font-size:15px;font-weight:600;text-align:left;cursor:pointer">
+                  <sc-if value="{{ o.badge }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0;line-height:1;text-transform:none;background:#f0b429;color:#16241d">{{ o.badge }}</span></sc-if>
+                  <span>{{ o.label }}</span>
+                </button>
+<sc-if value="{{ o.hasToggle }}" hint-placeholder-val="{{ false }}">
+<button type="button" role="switch" aria-checked="{{ o.toggleOn }}" aria-label="{{ o.toggleLabel }}" title="{{ o.toggleLabel }}" sc-camel-on-click="{{ o.onToggle }}" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:1;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 3px;box-sizing:border-box;border:2px solid var(--line,#16241d);border-radius:999px;background:var(--surface,#fff);cursor:pointer">
+<span aria-hidden="true" style="display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:{{ o.sunBg }};color:{{ o.sunFg }};font-size:14px;line-height:1">☀</span>
+<span aria-hidden="true" style="display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:{{ o.moonBg }};color:{{ o.moonFg }};font-size:14px;line-height:1">☾</span>
+</button>
+</sc-if>
+</div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ app.loggedOut }}" hint-placeholder-val="{{ false }}">
+          <button type="button" sc-camel-on-click="{{ app.openLogin }}" style="height:38px;box-sizing:border-box;border:0;background:#f0b429;color:#16241d;padding:0 15px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer">Log in / sign up</button>
+      </sc-if>
+      </div>
+    </div>
+    <div aria-hidden="true" style="display:flex;height:8px">
+      <sc-for list="{{ app.crewBar }}" as="c" hint-placeholder-count="7">
+        <span style="flex:1;background:{{ c.color }}"></span>
+      </sc-for>
+    </div>
+  </header>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180},&quot;app&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object — the app's render values (Application.dc.html passes its own)&quot;}}">
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

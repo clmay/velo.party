@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Avery Madsen — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/profile.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<section class="phero">
+  <div class="wrap-lg">
+    <div class="phero__row">
+      <div class="phero__avcol">
+        <span class="phero__av" id="avatar"></span>
+        <div class="phero__actions">
+          <a class="btn btn--edit btn--sm" href="#" id="editBtn">Edit profile</a>
+        </div>
+      </div>
+      <div class="phero__id">
+        <div class="phero__eyebrow" id="eyebrow">Rider profile</div>
+        <div class="phero__nameRow">
+          <h1 class="phero__name" id="name"></h1>
+          <div class="phero__meta" id="meta"></div>
+        </div>
+        <p class="phero__bio" id="bio"></p>
+      </div>
+      <aside class="phero__buddies">
+        <div class="pb__title">Riding buddies</div>
+        <div class="pb__row" id="buddyStack"></div>
+        <div class="pb__note" id="buddyNote"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="pbody">
+  <div class="wrap-lg">
+    <div class="pblock">
+      <div class="pblock__head"><h2 class="pblock__title">At a glance</h2></div>
+      <div class="pstats" id="stats"></div>
+    </div>
+
+    <div class="pblock" id="rides">
+      <div class="pblock__head">
+        <h2 class="pblock__title" id="ridesTitle">Rides</h2>
+        <a class="pblock__link" href="rides.html">View all rides <span class="pl-arrow"></span></a>
+      </div>
+      <div class="rseg" id="rideSeg">
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="going" aria-pressed="false">Going</button>
+        <button type="button" data-v="hosting" aria-pressed="false">Hosting</button>
+      </div>
+      <div class="cardgrid cardgrid--3" id="grid-rides"></div>
+    </div>
+
+    <div class="pblock" id="routes">
+      <div class="pblock__head">
+        <h2 class="pblock__title" id="routesTitle">Saved routes</h2>
+        <a class="pblock__link" href="routes.html">View all routes <span class="pl-arrow"></span></a>
+      </div>
+      <div class="cardgrid cardgrid--3" id="grid-routes"></div>
+    </div>
+
+    <div class="pblock" id="crews">
+      <div class="pblock__head">
+        <h2 class="pblock__title" id="crewsTitle">Crews</h2>
+        <a class="pblock__link" href="crews.html">View all crews <span class="pl-arrow"></span></a>
+      </div>
+      <div class="cardgrid cardgrid--3" id="grid-crews"></div>
+    </div>
+
+    <div class="pblock" id="posts">
+      <div class="pblock__head">
+        <h2 class="pblock__title" id="postsTitle">Posts</h2>
+        <a class="pblock__link" href="news.html">View all posts <span class="pl-arrow"></span></a>
+      </div>
+      <div class="rseg" id="postSeg">
+        <button type="button" data-v="mine" aria-pressed="true">Mine</button>
+        <button type="button" data-v="crews" aria-pressed="false">My crews'</button>
+        <button type="button" data-v="combined" aria-pressed="false">Combined</button>
+      </div>
+      <div class="cardgrid cardgrid--3" id="grid-posts"></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<div class="pm-overlay" id="editModal" hidden>
+  <div class="pm" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="pm__head">
+      <h2 class="pm__title" id="pmTitle">Edit profile</h2>
+      <button type="button" class="pm__x" id="pmClose" aria-label="Close">✕</button>
+    </div>
+    <form class="pm__form" id="pmForm">
+      <label class="pm__field"><span>Name</span><input name="name" type="text" maxlength="40" required /></label>
+      <label class="pm__field"><span>Handle</span><input name="handle" type="text" maxlength="24" /></label>
+      <label class="pm__field"><span>Area</span><input name="area" type="text" maxlength="40" /></label>
+      <label class="pm__field"><span>Bio</span><textarea name="bio" rows="4" maxlength="420"></textarea></label>
+      <div class="pm__foot">
+        <button type="button" class="btn btn--sm" id="pmCancel">Cancel</button>
+        <button type="submit" class="btn btn--edit btn--sm">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/profile.js"></script>
+</body>
+</html>
