@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Start a crew — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/new-crew.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--moss">Crews</span>
+    <h1 class="pagehead__title">Start a <em>crew</em></h1>
+    <p class="pagehead__sub">Gather your regulars and put your rides on the map.</p>
+  </div>
+</section>
+
+<section class="nc-body">
+  <div class="wrap-lg nc-grid">
+    <form class="formcard" onsubmit="return false">
+      <div class="formcard__head"><h2>New crew</h2></div>
+      <div class="formcard__body">
+        <div class="field">
+          <label>Crew name <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. The Understory Crew" />
+          <span class="hint">This is how riders will find you.</span>
+        </div>
+        <div class="field">
+          <label>About the crew</label>
+          <textarea placeholder="Who's it for, what kind of rides, the vibe."></textarea>
+        </div>
+      </div>
+      <div class="formcard__foot">
+        <p>You'll be the first organiser. Add members once it's live.</p>
+        <a class="btn btn--accent btn--lg" href="crews.html">Create crew →</a>
+      </div>
+    </form>
+
+    <aside>
+      <div class="aside-card">
+        <h3>What makes a good crew</h3>
+        <ul class="guide">
+          <li>Friendly, welcoming hosts who make every newcomer feel at home.</li>
+          <li>A regular rhythm — even monthly keeps people coming back.</li>
+          <li>Every ride stays <span data-term="No-drop">no-drop</span> and open to all abilities.</li>
+          <li>Post your rides so the whole community can join in.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/new-crew.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crew settings — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/crew-settings.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<div class="crumbs" style="border-bottom:var(--bw) solid var(--ink); background:var(--paper-2);"><div class="wrap-lg" style="padding-block:12px;"><!-- biome-ignore lint/a11y/useAnchorContent: filled at runtime by the page script --><a id="back" style="font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; color:var(--ink-3); text-decoration:none; display:inline-flex; align-items:center; gap:7px;"></a></div></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <div style="max-width:760px; margin-inline:auto; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+      <div>
+        <span class="eyebrow eyebrow--moss">Crew admin</span>
+        <h1 class="pagehead__title">Crew <em>settings</em></h1>
+        <p class="pagehead__sub" id="crewName"></p>
+      </div>
+      <a class="btn btn--sm" id="viewCrew" style="margin-top:8px;">View crew</a>
+    </div>
+  </div>
+</section>
+
+<section class="set-body">
+  <div class="wrap-lg">
+    <div class="set-grid">
+
+      <div class="set-card">
+        <div class="set-card__head"><span class="ic-edit"></span><h2>Crew details</h2></div>
+        <div class="set-field"><label>Crew name</label><input type="text" id="fName" maxlength="48" /></div>
+        <div class="set-field"><label>About the crew</label><textarea id="fAbout" maxlength="260"></textarea></div>
+      </div>
+
+      <div class="set-card" id="members">
+        <div class="set-card__head"><span class="ic-users"></span><h2>Members &amp; admins</h2></div>
+        <div class="mbulk">
+          <label class="mcheck"><input type="checkbox" id="selAll" /><span>Select all</span></label>
+          <span class="mbulk__count" id="selCount"></span>
+          <button class="btn btn--sm btn--ghostdanger" id="bulkRemove" type="button" style="margin-left:auto" disabled>Remove selected</button>
+        </div>
+        <div id="memList"></div>
+        <div class="invite">
+          <input class="set-input" id="inviteInput" type="text" autocomplete="off" placeholder="Invite by name or @handle" />
+          <button class="btn btn--mint btn--sm" id="inviteBtn" type="button">Send invite</button>
+          <div class="invite-sug" id="inviteSug"></div>
+        </div>
+      </div>
+
+      <div class="set-card set-danger">
+        <div class="set-card__head"><span class="ic-warn"></span><h2>Danger zone</h2></div>
+        <div class="set-row"><div class="set-row__txt"><b>Delete crew</b><span>Removes the crew and unlinks its rides. This can't be undone.</span></div><button class="btn btn--sm btn--ghostdanger" id="delBtn" type="button">Delete crew</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/crew-settings.js"></script>
+</body>
+</html>

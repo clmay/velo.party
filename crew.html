@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crew — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/crew.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+<div class="crumbs"><div class="wrap"><a href="crews.html">← All crews</a></div></div>
+
+<section class="crewhead" id="crewhead">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow eyebrow--moss" id="eyebrow">Crew</span>
+      <h1 class="crewhead__name" id="name"></h1>
+      <div class="crewhead__meta" id="meta"></div>
+    </div>
+    <div class="crewhead__actions">
+      <button class="btn btn--accent" id="joinBtn" type="button">Join crew</button>
+    </div>
+  </div>
+</section>
+
+<section class="crew-body">
+  <div class="wrap-lg crew-grid" style="padding: 30px 40px 0px">
+    <div>
+      <div class="block">
+        <h2><span class="tick" style="background:var(--coral-500)"></span> Upcoming rides</h2>
+        <div id="rides"></div>
+      </div>
+      <div class="block">
+        <h2><span class="tick" style="background:var(--moss-500)"></span> About this crew</h2>
+        <div class="chiprow" id="tags" style="margin-bottom:16px; flex-wrap:nowrap; overflow:hidden; align-items:center"></div>
+        <p class="prose" id="about"></p>
+      </div>
+      <div class="block">
+        <h2><span class="tick" style="background:var(--amber-500)"></span> Posts by members</h2>
+        <div class="cardgrid" id="crewPosts" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))"></div>
+      </div>
+    </div>
+    <aside>
+      <div class="panel" id="adminPanel">
+        <h3>Crew admin</h3>
+        <a class="btn btn--edit btn--block btn--sm" id="crewSettingsLink" href="#">Crew settings</a>
+        <a class="btn btn--block btn--sm" id="manageMembersLink" href="#" style="margin-top:10px">Manage members</a>
+      </div>
+      <div class="panel">
+        <h3>Members · <span id="memCount"></span></h3>
+        <div class="memlist" id="members"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/crew.js"></script>
+</body>
+</html>

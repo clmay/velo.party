@@ -1,0 +1,14 @@
+/* ============================================================
+   Velo.party — Webfonts
+   ------------------------------------------------------------
+   Loaded from Google Fonts CDN. The @font-face rules below are
+   pulled in via @import so the design-system closure declares
+   the brand webfonts. To self-host, replace these with local
+   @font-face rules pointing at copied .woff2 binaries.
+
+   Display  : Bricolage Grotesque  (chunky, characterful)
+   Sans/UI  : Hanken Grotesk       (clean, friendly grotesque)
+   Mono     : Space Mono           (brutalist labels & metadata)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");

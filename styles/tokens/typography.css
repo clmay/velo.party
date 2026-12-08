@@ -1,0 +1,67 @@
+/* ============================================================
+   Velo.party — Typography tokens
+   Display: Bricolage Grotesque · UI: Hanken Grotesk · Mono: Space Mono
+   ============================================================ */
+
+:root {
+  /* --- Families --- */
+  --font-display:
+    "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
+  --font-sans:
+    "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* --- Weights --- */
+  --fw-light: 300; /* @kind font */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+  --fw-extra: 800; /* @kind font */
+
+  /* --- Type scale (1.25 major-third-ish, tuned) --- */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 18px;
+  --text-lg: 21px;
+  --text-xl: 26px;
+  --text-2xl: 32px;
+  --text-3xl: 42px;
+  --text-4xl: 54px;
+  --text-5xl: 70px;
+  --text-6xl: 92px;
+
+  /* --- Line heights --- */
+  --leading-tight: 1.02;
+  --leading-snug: 1.14;
+  --leading-normal: 1.45;
+  --leading-relaxed: 1.62;
+
+  /* --- Letter spacing --- */
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-label: 0.12em; /* mono eyebrows / labels, UPPERCASE */
+
+  /* ========================================================
+     SEMANTIC ROLES
+     ======================================================== */
+  --display-font: var(--font-display);
+  --display-weight: var(--fw-extra);
+  --display-leading: var(--leading-tight);
+  --display-track: var(--tracking-tight);
+
+  --heading-font: var(--font-display);
+  --heading-weight: var(--fw-bold);
+
+  --body-font: var(--font-sans);
+  --body-weight: var(--fw-regular);
+  --body-leading: var(--leading-normal);
+
+  --label-font: var(--font-mono);
+  --label-weight: var(--fw-bold);
+  --label-track: var(--tracking-label);
+}

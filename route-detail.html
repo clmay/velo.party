@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Route — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/route-detail.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<div class="crumbs"><div class="wrap-lg"><a href="routes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg> All routes</a></div></div>
+
+<section class="rd-head">
+  <div class="wrap-lg">
+    <div class="rd-eyebrow" id="eyebrow"></div>
+    <h1 class="rd-title" id="title"></h1>
+    <div class="rd-meta" id="meta"></div>
+  </div>
+</section>
+
+<section class="rd-body">
+  <div class="wrap-lg rd-grid">
+    <div>
+      <div class="factbar" id="factbar"></div>
+
+      <div class="block">
+        <h2><span class="tick" style="background:var(--sky-500)"></span> The map</h2>
+        <div class="mapph">
+          <div class="strip"><span>Route preview</span><span id="provLink"></span></div>
+          <div class="mapcanvas"><span id="mapNote"></span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2><span class="tick" style="background:var(--moss-500)"></span> Surfaces</h2>
+        <div class="surf-list" id="surfaces"></div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>Save route</h3>
+        <button class="btn btn--mint btn--block savebtn" id="saveBtn" type="button">Save to my routes</button>
+        <p style="font-family:var(--font-mono); font-size:11px; color:var(--ink-4); margin:12px 0 0; letter-spacing:.02em" id="saveNote"></p>
+      </div>
+      <div class="panel">
+        <h3>Rides on this route</h3>
+        <div id="rrides"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/route-detail.js"></script>
+</body>
+</html>

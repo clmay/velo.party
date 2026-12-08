@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign in — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/auth.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-card__head">
+      <span class="brand__word">velo<b>.party</b></span>
+      <p id="headline">Welcome back — let's get rolling.</p>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab" data-mode="in" aria-selected="true" role="tab">Sign in</button>
+      <button type="button" class="auth-tab" data-mode="up" aria-selected="false" role="tab">Create account</button>
+    </div>
+    <div class="auth-body">
+      <form onsubmit="return false">
+        <div class="auth-field" id="nameField" style="display:none">
+          <label>Your name</label>
+          <input type="text" />
+        </div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com" />
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" />
+        </div>
+        <a class="btn btn--accent btn--lg btn--block" href="profile.html" id="submitBtn">Sign in</a>
+        <p class="auth-note">No pressure, no spam. All paces welcome.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account settings — velo.party</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/pages/account-settings.css" />
+</head>
+
+<body>
+
+  <div id="nav"></div>
+
+  <section class="pagehead">
+    <div class="wrap-lg">
+      <div
+        style="max-width:760px; margin-inline:auto; display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow eyebrow--moss">Settings</span>
+          <h1 class="pagehead__title">Account <em>settings</em></h1>
+          <p class="pagehead__sub">Manage your details, formats and connected apps.</p>
+        </div>
+        <a class="btn btn--sm" href="auth.html">Sign out</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="set-body">
+    <div class="wrap-lg">
+      <div class="set-grid">
+
+        <div class="set-card">
+          <div class="set-card__head"><span class="ic-user"></span>
+            <h2>Account</h2>
+          </div>
+          <div class="set-row" id="nameRow">
+            <div class="set-row__txt"><b>Name</b><span>The name shown on your profile and posts.</span></div><span
+              class="val" id="vName"></span><span id="nameEdit" style="display:none; gap:8px;"><input class="set-input"
+                id="firstInput" type="text" placeholder="First" style="min-width:104px" /><input class="set-input"
+                id="lastInput" type="text" placeholder="Last" style="min-width:104px" /></span><button
+              class="btn btn--sm" id="nameEditBtn" type="button">Edit</button>
+          </div>
+          <div class="set-row" id="handleRow">
+            <div class="set-row__txt"><b>Handle</b><span>Your unique @handle across velo.party.</span></div><span
+              class="val" id="vHandle"></span><input class="set-input" id="handleInput" type="text"
+              placeholder="@handle" style="display:none; min-width:160px" /><button class="btn btn--sm"
+              id="handleEditBtn" type="button">Edit</button>
+          </div>
+          <div class="set-row" id="emailRow">
+            <div class="set-row__txt"><b>Email</b><span>Used for ride reminders and password resets.</span></div><span
+              class="val" id="vEmail"></span><input class="set-input" id="emailInput" type="email"
+              placeholder="you@example.com" style="display:none" /><button class="btn btn--sm" id="emailEdit"
+              type="button">Edit</button>
+          </div>
+        </div>
+
+        <div class="set-card">
+          <div class="set-card__head"><span class="ic-ruler"></span>
+            <h2>Locale &amp; formats</h2>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Linear units</b><span>Leave on Auto to use this instance's default.</span>
+            </div>
+            <div class="seg" id="unitSeg"><button type="button" data-v="">Auto</button><button type="button" data-v="metric">km / m</button><button type="button"
+                data-v="imperial">mi / ft</button></div>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Time format</b><span>How roll-out times are shown.</span></div>
+            <div class="seg" id="timeSeg"><button type="button" data-v="">Auto</button><button type="button" data-v="12">12-hour</button><button type="button"
+                data-v="24">24-hour</button></div>
+          </div>
+          <div class="set-row"><label class="set-row__txt" for="dateSel"><b>Date format</b><span>How full dates are
+                shown.</span></label>
+            <select class="set-input" id="dateSel">
+              <option value="">Auto (server default)</option>
+              <option value="dmy">31 Dec 2026</option>
+              <option value="mdy">Dec 31, 2026</option>
+              <option value="ymd">2026-12-31</option>
+            </select>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Start of week</b><span>Affects the rides calendar.</span></div>
+            <div class="seg" id="weekSeg"><button type="button" data-v="">Auto</button><button type="button" data-v="sun">Sunday</button><button type="button"
+                data-v="mon">Monday</button></div>
+          </div>
+        </div>
+
+        <div class="set-card">
+          <div class="set-card__head"><span class="ic-bell"></span>
+            <h2>Notifications</h2>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Ride reminders</b><span>A nudge the evening before a ride you've RSVP'd
+                to.</span></div><label class="tgl"><input type="checkbox" data-pref="notifRideReminders"
+                checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Ride changes &amp; cancellations</b><span>When a ride you're going to is
+                updated or called off.</span></div><label class="tgl"><input type="checkbox"
+                data-pref="notifRideChanges" checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>RSVPs to rides I host</b><span>When someone joins a ride you're hosting.</span>
+            </div><label class="tgl"><input type="checkbox" data-pref="notifRsvps" checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>New rides in my crews</b><span>When a crew you're in posts a new ride.</span>
+            </div><label class="tgl"><input type="checkbox" data-pref="notifCrewRides" checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>New posts in my crews</b><span>Notices, reports and chatter from your
+                crews.</span></div><label class="tgl"><input type="checkbox" data-pref="notifCrewPosts"
+                checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Crew invites</b><span>When you're invited to join a crew.</span></div><label
+              class="tgl"><input type="checkbox" data-pref="notifCrewInvites" checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Post replies</b><span>When someone replies to a post you wrote.</span></div>
+            <label class="tgl"><input type="checkbox" data-pref="notifPostReplies" checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Comment replies</b><span>When someone replies to a comment you left.</span>
+            </div><label class="tgl"><input type="checkbox" data-pref="notifCommentReplies" /><span></span></label>
+          </div>
+          <div class="set-row" style="border-top-width:3px">
+            <div class="set-row__txt"><b>Enable / disable all</b><span>Turns every notification above on or off at once.
+                Account notices, password resets and security emails are always sent regardless.</span></div><label
+              class="tgl"><input type="checkbox" id="notifAll" /><span></span></label>
+          </div>
+        </div>
+
+        <div class="set-card">
+          <div class="set-card__head"><span class="ic-link"></span>
+            <h2>Connected apps</h2>
+          </div>
+          <div id="connList"></div>
+        </div>
+
+        <div class="set-card">
+          <div class="set-card__head"><span class="ic-eye"></span>
+            <h2>Privacy</h2>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Public profile</b><span>Let other riders find your profile and crews.</span>
+            </div><label class="tgl"><input type="checkbox" data-pref="pubProfile" checked /><span></span></label>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Show me on attendee lists</b><span>Display your avatar on rides you're going
+                to.</span></div><label class="tgl"><input type="checkbox" data-pref="showAttend"
+                checked /><span></span></label>
+          </div>
+          <div class="set-row"><label class="set-row__txt" for="visRides"><b>Who can see my rides</b><span>The rides
+                section on your profile.</span></label><select class="set-input" id="visRides" data-pref="visRides">
+              <option value="everyone">Everyone</option>
+              <option value="crews">My crews</option>
+              <option value="me">Me only</option>
+            </select></div>
+          <div class="set-row"><label class="set-row__txt" for="visRoutes"><b>Who can see my routes</b><span>The
+                saved-routes section on your profile.</span></label><select class="set-input" id="visRoutes"
+              data-pref="visRoutes">
+              <option value="everyone">Everyone</option>
+              <option value="crews">My crews</option>
+              <option value="me">Me only</option>
+            </select></div>
+          <div class="set-row"><label class="set-row__txt" for="visCrews"><b>Who can see my crews</b><span>The crews
+                section on your profile.</span></label><select class="set-input" id="visCrews" data-pref="visCrews">
+              <option value="everyone">Everyone</option>
+              <option value="crews">My crews</option>
+              <option value="me">Me only</option>
+            </select></div>
+          <div class="set-row"><label class="set-row__txt" for="visPosts"><b>Who can see my posts</b><span>The posts
+                section on your profile.</span></label><select class="set-input" id="visPosts" data-pref="visPosts">
+              <option value="everyone">Everyone</option>
+              <option value="crews">My crews</option>
+              <option value="me">Me only</option>
+            </select></div>
+        </div>
+
+        <div class="set-card set-danger">
+          <div class="set-card__head"><span class="ic-warn"></span>
+            <h2>Danger zone</h2>
+          </div>
+          <div class="set-row">
+            <div class="set-row__txt"><b>Delete account</b><span>Permanently remove your profile, rides and
+                posts.</span></div><button class="btn btn--sm btn--ghostdanger" id="delBtn" type="button">Delete
+              account</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script src="scripts/data.js"></script>
+  <script src="scripts/ui.js"></script>
+  <script src="scripts/glossary.js"></script>
+  <script src="scripts/pages/account-settings.js"></script>
+</body>
+
+</html>

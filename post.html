@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Post — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/post.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<div class="crumbs"><div class="wrap-md"><a href="news.html"><span id="backIco"></span> All news</a></div></div>
+
+<section class="post-body">
+  <div class="wrap-md">
+    <div class="post-head__top">
+      <span class="pill-badge" id="kind"></span>
+      <span class="post-head__crew" id="crew"></span>
+      <span class="post-head__time" id="time"></span>
+    </div>
+    <h1 class="post-title" id="title"></h1>
+    <div class="post-author"><span id="authorAv"></span><div><b id="authorNm"></b><br><span id="authorMeta"></span></div></div>
+    <div id="imgWrap"></div>
+    <div class="post-prose" id="prose"></div>
+
+    <div class="replies">
+      <h2 class="replies__head"><span class="tick"></span><span id="replyCount"></span></h2>
+      <div id="replyList"></div>
+      <div class="composer">
+        <span id="meAv"></span>
+        <textarea placeholder="Add a reply…"></textarea>
+        <button class="btn btn--accent btn--sm" type="button">Reply</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/image-slot.js"></script>
+<script src="scripts/pages/post.js"></script>
+</body>
+</html>

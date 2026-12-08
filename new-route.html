@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Add a route — velo.party</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/pages/new-route.css" />
+</head>
+<body>
+
+<div id="nav"></div>
+
+<div class="crumbs" style="border-bottom:var(--bw) solid var(--ink); background:var(--paper-2);"><div class="wrap-lg" style="padding-block:12px;"><a href="routes.html" style="font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; color:var(--ink-3); text-decoration:none; display:inline-flex; align-items:center; gap:7px;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg> All routes</a></div></div>
+
+<section class="pagehead">
+  <div class="wrap-lg">
+    <span class="eyebrow eyebrow--moss">Routes</span>
+    <h1 class="pagehead__title">Add a <em>route</em></h1>
+    <p class="pagehead__sub">Save a map worth riding again so the whole community can reuse it.</p>
+  </div>
+</section>
+
+<section class="nr-body">
+  <div class="wrap-lg nr-grid">
+    <form class="formcard" onsubmit="return false">
+      <div class="formcard__head"><h2>New route</h2></div>
+      <div class="formcard__body">
+        <div class="field">
+          <label>Route name <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. Bluff Loop &amp; Inlet Fog" />
+        </div>
+        <div class="fcol2">
+          <div class="field">
+            <label>Source</label>
+            <select id="provider"></select>
+          </div>
+          <div class="field">
+            <label>Crew (optional)</label>
+            <select id="crew"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Route link <span class="req">*</span></label>
+          <input type="url" placeholder="Strava / Komoot / RideWithGPS URL" />
+          <span class="hint">Paste the share link — we'll embed the map preview.</span>
+        </div>
+        <div class="fcol2">
+          <div class="field">
+            <label>Distance (km)</label>
+            <input type="number" min="0" step="1" placeholder="34" />
+          </div>
+          <div class="field">
+            <label>Elevation gain (m)</label>
+            <input type="number" min="0" step="10" placeholder="220" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Surfaces</label>
+          <div class="surf-pick">
+            <label><input type="checkbox" checked /><span class="chip"><span class="surf-dot surf-dot--tarmac"></span>Road</span></label>
+            <label><input type="checkbox" /><span class="chip"><span class="surf-dot surf-dot--path"></span>Shared path</span></label>
+            <label><input type="checkbox" /><span class="chip"><span class="surf-dot surf-dot--gravel"></span>Gravel</span></label>
+            <label><input type="checkbox" /><span class="chip"><span class="surf-dot surf-dot--dirt"></span>Dirt</span></label>
+            <label><input type="checkbox" /><span class="chip"><span class="surf-dot surf-dot--single"></span>Trail</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="formcard__foot">
+        <p>Routes are public so anyone can ride them.</p>
+        <button type="button" class="btn btn--mint" id="save">Add route →</button>
+      </div>
+    </form>
+
+    <aside>
+      <div class="aside-card">
+        <h3>A good route</h3>
+        <ul class="guide">
+          <li>A working share link so riders can load it on their device.</li>
+          <li>Honest distance &amp; climbing so people pick the right bike.</li>
+          <li>Tag the surfaces — gravel, trail and road ride very differently.</li>
+          <li>Loops and out-and-backs both welcome; note the meeting end.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="scripts/data.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/glossary.js"></script>
+<script src="scripts/pages/new-route.js"></script>
+</body>
+</html>

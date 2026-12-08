@@ -1,0 +1,316 @@
+.crumbs {
+  border-bottom: var(--bw) solid var(--ink);
+  background: var(--paper-2);
+}
+.crumbs .wrap-md {
+  padding-block: 12px;
+}
+.crumbs a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.crumbs a:hover {
+  color: var(--coral-500);
+}
+.crumbs a svg {
+  width: 14px;
+  height: 14px;
+}
+
+.post-body {
+  padding-block: var(--space-12) var(--space-16);
+}
+.post-head__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.post-head__crew {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.post-head__time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-4);
+  letter-spacing: 0.04em;
+  margin-left: auto;
+}
+.post-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 54px);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  color: var(--ink);
+  margin: 0;
+  max-width: 20ch;
+}
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 20px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--paper-3);
+}
+.post-author b {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+.post-author span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.post-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: cover;
+  margin: 24px 0;
+  border: var(--bw-thick) solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+.post-edit {
+  margin-left: auto;
+}
+.vlink {
+  color: var(--moss-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1.5px;
+  font-weight: 600;
+}
+.vlink:hover {
+  color: var(--moss-700);
+}
+.post-prose {
+  font-size: var(--text-lg);
+  line-height: 1.62;
+  color: var(--ink-2);
+  margin-top: 24px;
+}
+.post-prose p {
+  margin: 0 0 1.1em;
+}
+
+.replies {
+  margin-top: var(--space-12);
+}
+.replies__head {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.replies__head .tick {
+  width: 13px;
+  height: 26px;
+  background: var(--moss-500);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.reply {
+  display: flex;
+  gap: 13px;
+  padding: 16px 0;
+  border-top: 2px solid var(--paper-3);
+  scroll-margin-top: 100px;
+  border-radius: 8px;
+  transition: background 0.4s ease;
+}
+.reply--flash {
+  background: var(--lichen-100);
+  box-shadow: inset 4px 0 0 var(--moss-500);
+}
+.reply__av {
+  flex: none;
+}
+.reply__bd {
+  flex: 1;
+  min-width: 0;
+}
+.reply__top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.reply__nm {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+.reply__ago {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-4);
+}
+.reply__tx {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 5px 0 0;
+}
+.reply-more {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  padding: 16px 0 0;
+  border-top: 2px solid var(--paper-3);
+}
+.reply__actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+.reply:hover .reply__actions {
+  opacity: 1;
+}
+.reply__act {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.reply__act:hover {
+  background: var(--lichen-100);
+  color: var(--ink);
+}
+.reply__act[data-act="delete"]:hover {
+  color: var(--coral-600);
+}
+.reply__edited {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-4);
+}
+.reply__hist {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--moss-600);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 0 0 0 4px;
+}
+.reply__hist:hover {
+  color: var(--moss-700);
+}
+.reply__edit {
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reply__edit textarea {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: 9px 11px;
+  resize: vertical;
+  min-height: 48px;
+}
+.reply__edit textarea:focus {
+  outline: none;
+  border-color: var(--moss-600);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--focus-ring);
+}
+.reply__editbtns {
+  display: flex;
+  gap: 8px;
+}
+.reply__hpanel {
+  margin: 8px 0 0;
+  padding: 11px 13px;
+  background: var(--paper-2);
+  border: var(--bw) solid var(--paper-3);
+  border-radius: var(--radius-md);
+}
+.reply__hpanel h4 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin: 0 0 8px;
+}
+.reply__hver {
+  padding: 6px 0;
+  border-top: 1.5px solid var(--paper-3);
+}
+.reply__hver:first-of-type {
+  border-top: 0;
+}
+.reply__hwhen {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-4);
+  letter-spacing: 0.03em;
+}
+.reply__htext {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  margin: 2px 0 0;
+}
+
+.composer {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.composer textarea {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 54px;
+}
+.composer textarea:focus {
+  outline: none;
+  border-color: var(--moss-600);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--focus-ring);
+}
